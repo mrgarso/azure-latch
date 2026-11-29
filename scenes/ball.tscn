@@ -14,6 +14,7 @@ height = 0.5
 [node name="ball" type="Node3D" unique_id=251572601 node_paths=PackedStringArray("marker", "mesh", "detection", "trajectory_mesh")]
 script = ExtResource("1_7s4qf")
 marker = NodePath("marker")
+air_friction = 0.3
 mesh = NodePath("mesh")
 detection = NodePath("detection")
 trajectory_mesh = NodePath("trajectory_mesh")

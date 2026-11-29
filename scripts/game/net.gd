@@ -29,7 +29,6 @@ func find_nearest_player(team_needed := "") -> void:
 	players = field.get_players()
 	nearest_player = null
 	if team_needed == "":
-		print("everyone gets it")
 		for i in players:
 			if nearest_player == null:
 				nearest_player = i
@@ -38,7 +37,6 @@ func find_nearest_player(team_needed := "") -> void:
 				gk_bot.global_position.distance_squared_to(nearest_player.global_position):
 					nearest_player = i
 	else:
-		print("checking for teammate")
 		for i in players:
 			if i.team != team_needed: continue
 			if nearest_player == null:
@@ -74,7 +72,7 @@ func gk_dive_from_traj(traj:PackedVector3Array) -> void:
 	var gk_pos := gk_bot.global_position
 	average_coords /= traj.size()
 	gk_bot.look_at(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
-	await gk_bot.moves.gk_tackles(0.0, true, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 300)
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 300))
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
@@ -83,7 +81,7 @@ func gk_dive(dir:Vector3) -> void:
 	gk_bot.look_at(Vector3(dir.x, gk_bot.global_position.y, dir.z))
 	var ball_pos := field.match_ball.global_position
 	var gk_pos := gk_bot.global_position
-	await gk_bot.moves.gk_tackles(0.0, true, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 900)
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 900))
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
@@ -136,10 +134,9 @@ func gk_throw():
 	var ball := gk_bot.ball
 	ball.can_goal = false
 	ball.can_grab = false
-	print(nearest_player)
 	for i in 3:
 		gk_bot.look_at(nearest_player.global_position)
-	await gk_bot.moves.gk_throw(gk_bot.global_position.distance_to(nearest_player.global_position) * 1.5)
+	await gk_bot.moves.gk_throw(max(gk_bot.global_position.distance_to(nearest_player.global_position) * 1.5, 40))
 	await get_tree().create_timer(0.5).timeout
 	throwing = false
 	ball.can_goal = true
@@ -155,7 +152,12 @@ func _on_goal_area_area_entered(area: Area3D) -> void:
 	saving = false
 	if target.current_owner != null: return
 	if !target.can_goal: return
-	gk_bot.ball = target
-	SB.play_audio("res://audio/goal1_first4s_fade.wav", 120, target.last_owner.global_position)
-	await gk_throw()
-	await SB.wait(40)
+	SB.screen_flash(target.last_owner, Color(0.5,0.5,0.5, 0.4), 1.0)
+	SB.time_scale(0)
+	SB.play_audio("res://audio/goal1_first4s_fade.wav", 60, target.last_owner.global_position)
+	target.can_goal = false
+	while Engine.time_scale < 1:
+		await get_tree().physics_frame
+		SB.time_scale((Engine.time_scale + 0.001) * 1.005)
+	SB.time_scale(1)
+	await SB.wait(0.65)

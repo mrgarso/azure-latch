@@ -103,16 +103,18 @@ func _physics_process(delta: float) -> void:
 	else:
 		model.rotation.y = -PI
 	movement = ((direction.x * sides) + (direction.y * forw)) * current_speed
+	var current: String = model.animation_player.current_animation
+	
 	if direction:
-		model.animation_player.play("Run", 0.1, velocity.length() * \
-		anim_to_velocity_scaler)
 		velocity.x = lerp(velocity.x, movement.x, delta * accel)
 		velocity.z = lerp(velocity.z, movement.z, delta * accel)
+		if current == "reset" or current == "":
+			SB.play_anim(self, "Run", true)
 	else:
-		model.animation_player.play("reset", 0.3, velocity.length() * \
-		anim_to_velocity_scaler)
 		velocity.x = lerp(velocity.x, 0.0, delta * frict)
 		velocity.z = lerp(velocity.z, 0.0, delta * frict)
+		if current == "Run" or current == "":
+			SB.play_anim(self, "reset", true)
 	if impulse_sum.y:
 		velocity.y = lerp(velocity.y, impulse_sum.y * current_speed, delta * accel)
 	if override_impulse_sum.y:
@@ -164,7 +166,7 @@ func tackled(perpetrator : Player = null, ragdoll := 80.0) -> void:
 	if perpetrator: SB.velocity(self, true, global_position.direction_to(perpetrator.global_position) * ragdoll, 0.5, 0.92, 40.0, true) 
 	else:SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 40.0, true)
 	SB.fov_change(self, 90, 75, 0.2)
-	await SB.wait(1)
+	await get_tree().physics_frame
 
 func setup_visibility(_visible : bool) -> void:
 	ui.visible = _visible

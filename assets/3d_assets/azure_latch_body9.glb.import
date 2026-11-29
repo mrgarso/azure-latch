@@ -2100,7 +2100,7 @@ _subresources={
 },
 "nodes": {
 "PATH:rig": {
-"node/script": Resource("uid://bx817pjipfkgn", "res://assets/3d_assets/scenes/body.gd")
+"node/script": Resource("uid://bx817pjipfkgn", "res://scripts/player_components/body.gd")
 }
 }
 }

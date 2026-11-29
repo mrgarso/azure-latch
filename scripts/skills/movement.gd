@@ -20,11 +20,11 @@ func gk_throw(power := 90.0, custom_dir := Vector3()) -> void:
 	player.using_move = true
 	var dir := custom_dir if custom_dir != Vector3() else Vector3(0,1,1)
 	SB.fov_change(player, 75, 55, 1.0, SB.Interp.EXPO_IN)
-	await SB.wait(60)
+	await SB.wait(1)
 	SB.fov_change(player, 55, 85, 0.5, SB.Interp.EXPO_IN)
 	SB.kick(player, dir, power, true, 1.7, true)
 	ball.can_grab = false
-	await SB.wait(30)
+	await SB.wait(0.5)
 	SB.fov_change(player, 85, 75, 0.5, SB.Interp.EXPO_IN)
 	ball.can_grab = true
 	player.shooting = false
@@ -85,6 +85,7 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 				pass
 	if dir == 0 and player.ball == null:
 		player.using_move = true
+		SB.play_anim(player, "tackle", true, 0.1, 0.8)
 		var tackle_duration := 0.9
 		SB.velocity(get_parent(), true, Vector3(0,0,-7), tackle_duration, 0.915, 40.0)
 		var enemy_tackled := SB.hitbox_detailed_list
@@ -117,13 +118,15 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 	SB.velocity(get_parent(), true, Vector3(dir * 5,0,0), 0.1, 0.8, 40.0, true)
 
 func dribble(dribble_time := 1.0) -> void:
+	
 	if player.ball == null: return
+	SB.play_anim(player, "dribble", true, 0.1, 1.1)
 	player.dribbling = true
 	var dir := Vector3(Input.get_axis("a","d"), 0 , Input.get_axis("w", "s"))
 	var dash_duration := 0.1
 	await SB.velocity(player, true, dir * 30, dash_duration, 0.4, 40.0, true)
 	if (dribble_time - dash_duration >= 0): 
-		await SB.wait(int((dribble_time - dash_duration) * 60))
+		await SB.wait(dribble_time - dash_duration)
 	player.dribbling = false
 
 func jump() -> void:

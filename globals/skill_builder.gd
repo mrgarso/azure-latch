@@ -40,12 +40,12 @@ duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override 
 			imp.vec *= decay
 			if imp.cleared:
 				break
-			await wait(1)
+			await wait(0.005)
 	else:
 		for i in (Engine.physics_ticks_per_second * duration):
 			if imp.cleared:
 				break
-			await wait(1)
+			await wait(0.005)
 	target.impulses.erase(imp)
 	if changed_gravity and is_equal_approx(target.current_gravity, custom_gravity):
 		target.current_gravity = target.gravity
@@ -55,6 +55,12 @@ func clear_velocities(target : Player) -> void:
 	for i in impulses:
 		i.cleared = true
 
+func play_anim(target : Player, anim_name : String, override := false, blend := -1.0, speed := 1.0) -> void:
+	var model := target.model
+	if override or !model.animation_player.is_animation_active() or model.animation_player.current_animation == anim_name:
+		model.animation_player.stop()
+		model.animation_player.play(anim_name, blend, speed)
+
 func tackle(target : Player, tack := true, reset_pos := false, side := "none") -> void:
 	if target.ball == null: await target.tackle(reset_pos, tack, side)
 
@@ -63,9 +69,8 @@ func is_looking_at(from: Node3D, target: Node3D, tolerance_deg := 5.0) -> bool:
 	var to_target := target.global_position - from.global_position
 	return forward.angle_to(to_target) <= deg_to_rad(tolerance_deg)
 
-func wait(frames := 60, speed := 1.0) -> void:
-	for i in frames:
-		await get_tree().create_timer(Engine.time_scale / Engine.physics_ticks_per_second * speed).timeout
+func wait(secs := 1.0) -> void:
+	await get_tree().create_timer(secs).timeout
 
 func afterimage(target: Player, quantity := 5, in_between := 0.1,
 		duration := 1.0, custom_color := Color(1, 1, 1, 1), offset := Vector3.ZERO) -> void:
@@ -153,6 +158,9 @@ func screen_flash(target: Player, color := Color(1,1,1,1), duration := 1.0) -> v
 			subject.self_modulate = color
 			var tween := create_tween()
 			tween.tween_property(subject, "self_modulate", Color(color.r, color.g, color.b, 0), duration)
+
+func image(target: Player, path) -> void:
+	pass
 
 func counter() -> void:
 	pass
@@ -280,7 +288,7 @@ include_not_ball_holder := true, include_teammates := false, include_enemies := 
 			collided = true
 			target_hit = area.get_overlapping_areas()[0].get_parent()
 			break
-		await wait(1)
+		await wait(0.005)
 	delete(area, 0.0)
 	if target_hit is Ball:
 		parent.ball = target_hit
@@ -321,7 +329,7 @@ include_not_ball_holder := true, include_teammates := false, include_enemies := 
 					target_hit = other
 					break
 			if target_hit: break
-	await wait(1)
+	await wait(0.005)
 	delete(area, 0.0)
 	if target_hit is Ball:
 		parent.ball = target_hit

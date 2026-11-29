@@ -17,9 +17,6 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_tuyoq"]
-radius = 1.4
-
 [sub_resource type="Theme" id="Theme_y4r1p"]
 default_font_size = 24
 
@@ -68,10 +65,15 @@ on_ball = false
 enemy_possesion = false
 metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_tuyoq"]
+radius = 1.4
+
 [node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu")]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
 team = "a"
+speed = 13.5
+speed_on_ball = 8.5
 ball_holder = NodePath("ball_holder")
 model = NodePath("body")
 spring_arm_3d = NodePath("shoulder/SpringArm3D")
@@ -101,24 +103,6 @@ script = ExtResource("2_g2els")
 spring_arm_3d = NodePath("..")
 shoulder = NodePath("../..")
 player = NodePath("../../..")
-
-[node name="grab_ball_area" type="Area3D" parent="." unique_id=275785431 node_paths=PackedStringArray("ball_holder", "ball_header_holder", "player", "camera_3d")]
-collision_layer = 2
-collision_mask = 4
-script = ExtResource("4_tuyoq")
-kick_modes = Array[float]([0.1, 0.2])
-strength = 1.09
-shot_speed = 1.52
-kick_strengths = Array[float]([20.0, 30.0, 50.0])
-ball_holder = NodePath("../ball_holder")
-ball_header_holder = NodePath("../ball_header_holder")
-player = NodePath("..")
-camera_3d = NodePath("../shoulder/SpringArm3D/Camera3D")
-time_for_curve = 1.3
-curvature_force = 0.69
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="grab_ball_area" unique_id=1180036576]
-shape = SubResource("SphereShape3D_tuyoq")
 
 [node name="ball_holder" type="Node3D" parent="." unique_id=1219057852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7350058, -0.9713367)
@@ -266,7 +250,25 @@ player = NodePath("../..")
 [node name="movement" type="Node" parent="." unique_id=1782003577]
 script = ExtResource("9_y4r1p")
 
-[connection signal="area_entered" from="grab_ball_area" to="grab_ball_area" method="_on_area_entered"]
-[connection signal="area_exited" from="grab_ball_area" to="grab_ball_area" method="_on_area_exited"]
+[node name="grab_ball_area" type="Area3D" parent="." unique_id=999648177 node_paths=PackedStringArray("ball_holder", "ball_header_holder", "player", "camera_3d")]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("4_tuyoq")
+kick_modes = Array[float]([0.1, 0.2])
+strength = 1.1
+shot_speed = 1.4
+kick_strengths = Array[float]([20.0, 30.0, 50.0])
+ball_holder = NodePath("../ball_holder")
+ball_header_holder = NodePath("../ball_header_holder")
+player = NodePath("..")
+camera_3d = NodePath("../shoulder/SpringArm3D/Camera3D")
+time_for_curve = 1.8
+curvature_force = 0.69
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="grab_ball_area" unique_id=1285581330]
+shape = SubResource("SphereShape3D_tuyoq")
+
 [connection signal="text_changed" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_changed"]
 [connection signal="text_submitted" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_submitted"]
+[connection signal="area_entered" from="grab_ball_area" to="grab_ball_area" method="_on_area_entered"]
+[connection signal="area_exited" from="grab_ball_area" to="grab_ball_area" method="_on_area_exited"]

@@ -23,12 +23,6 @@ var ball : Ball = null:
 		hold_time = 0.0
 		if value != null:
 			value.global_position = ball_holder.global_position
-			if volleying:
-				volleying = false
-				while player.ball == null: await get_tree().physics_frame
-				hold_time = 0
-				SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
-				while player.ball != null: SB.kick(player, Vector3(0, -0.16, 1), 60, true, 2.45)
 var can_grab := true
 var volleying := false
 var hold_time := 0.0
@@ -82,15 +76,27 @@ func _physics_process(delta: float) -> void:
 
 func _input(_event: InputEvent) -> void:
 	if player.mode != "player": return
-	if !ball and !player.using_move:
+	if !ball and !player.using_move and can_grab:
 		if Input.is_action_pressed("m1") and Input.is_action_pressed("m2") and !volleying:
+			can_grab = false
 			volleying = true
-			SB.fov_change(player, 75, 60, 0.35, SB.Interp.EXPO_IN)
-			await SB.wait(20, 1.0)
-			await SB.hitbox(player, Vector3.ONE * 15, Vector3.ZERO, 0.05, \
+			SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
+			SB.play_anim(player, "volley", true, 0.1, 0.92)
+			await SB.wait(0.1)
+			SB.velocity(player, true, Vector3(0,2.2,0), 0.25, 0.9, 5, true, true)
+			await SB.wait(0.48)
+			can_grab = true
+			var x := await SB.hitbox_detailed(player, Vector3.ONE * 15, Vector3.ZERO, 0.05, \
 			SB.HitboxTargets.BALL)
 			SB.fov_change(player, 90, 75, 0.5)
-			await SB.wait(30, 1.0)
+			if x.collided != null:
+				SB.afterimage(player, 1, 0.1, 1.0, Color(1,1,0,0.5))
+				SB.play_audio("res://audio/power_kick.wav", 80, global_position)
+				SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
+				for i in 2:
+					await get_tree().physics_frame
+					SB.kick(player, Vector3(0, -0.05, 1), 75, true, 1.25)
+			await SB.wait(0.33)
 			volleying = false
 
 func _on_area_entered(area: Node3D) -> void:
@@ -99,7 +105,7 @@ func _on_area_entered(area: Node3D) -> void:
 		target = target as Ball
 		player.ball = target
 		target.current_owner = player
-		if !player.is_on_floor() and !player.using_move and !target.resting and !volleying: 
+		if !player.is_on_floor() and !player.using_move and !target.resting and !volleying:
 			target.global_position = ball_header_holder.global_position
 			player.moves.headed_ball = true
 			SB.kick(player, Vector3(0,-0.5,1), 30.0, true, shot_speed, \

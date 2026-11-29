@@ -11,7 +11,6 @@ grow_vertical = 2
 script = ExtResource("1_n87rw")
 
 [node name="pause_buttons" type="VBoxContainer" parent="." unique_id=451166601]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

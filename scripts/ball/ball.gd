@@ -14,7 +14,7 @@ class_name Ball
 @export var trajectory_mesh: MeshInstance3D
 @export var curve_friction := 1.0
 @export var grab_cooldown := 0.2
-@export var physics_steps := 4
+@export var physics_steps := 6
 @export var resting_threshold := 7.0
 
 var last_bounce := 0.0
@@ -32,6 +32,8 @@ var current_owner : Player = null:
 		if value != null:
 			trajectory_mesh.mesh = null
 			marker.modulate = Color(1,1,1,0.25)
+			if value.role != "gk":
+				can_goal = true
 		else:
 			marker.modulate = Color(1,1,1,1)
 var last_owner : Player = null
@@ -118,7 +120,7 @@ fast_rays := false) -> Dictionary:
 				var query := PhysicsRayQueryParameters3D.create(
 					pos, pos + motion.normalized() * (motion.length() + radius))
 				query.set_collision_mask(1)
-				var result = space_state.intersect_ray(query)
+				var result := space_state.intersect_ray(query)
 				if result:
 					pos = result.position - motion.normalized() * radius
 					var bounced := vel.bounce(result.normal)
@@ -127,7 +129,10 @@ fast_rays := false) -> Dictionary:
 					vel = tangent_part + normal_part * restitution
 					collided = true
 					if !resting and !predicting:
-						if last_bounce >= 0.025:
+						if last_bounce >= 0.1:
+							var collider :Node3D= result.collider.get_parent()
+							if collider is Net:
+								SB.play_audio("res://audio/metalpipe.wav", velocity.length() + 20, collider.global_position)
 							SB.play_audio("res://audio/ball_kick_single.wav", velocity.length() + 20, global_position)
 						last_bounce = 0.0
 				else:
@@ -351,7 +356,8 @@ func apply_impulse(direction := Vector3.ZERO,\
 	curvature_force = curve_force
 	velocity += direction
 	curve_ref_dir = velocity.normalized()
-	SB.play_audio("res://audio/ball_passing_by.wav", velocity.length(), global_position)
+	if velocity.length() > 50:
+		SB.play_audio("res://audio/ball_passing_by.wav", velocity.length(), global_position)
 
 func local_curvature_radius(p0 := Vector3(), p1 := Vector3(), p2 := Vector3()) -> float:
 	var a := p0.distance_to(p1)

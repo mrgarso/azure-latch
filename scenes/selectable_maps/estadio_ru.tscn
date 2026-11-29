@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bree6otjbbacf"]
+
+[ext_resource type="PackedScene" uid="uid://btbt2idpiemmm" path="res://assets/3d_assets/estadio_ru.glb" id="1_ca7p3"]
+
+[node name="estadio_ru" unique_id=907183108 instance=ExtResource("1_ca7p3")]
