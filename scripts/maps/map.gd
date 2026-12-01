@@ -47,6 +47,7 @@ func add_player(id :String) -> void:
 	add_child(player_inst)
 	player_inst.name = Online.name_id
 	player_inst.global_position.y += 5
+	player_inst.global_position.x += 125
 	players = get_players()
 	if match_ball == null:
 		for i in get_children():

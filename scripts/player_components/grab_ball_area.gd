@@ -30,7 +30,6 @@ var kick_strength := 5.0
 var ball_curve_friction := 1.0
 
 func _physics_process(delta: float) -> void:
-	if player.mode != "player": return
 	if hold_time < kick_modes[0]:
 		kick_strength = kick_strengths[0] * strength
 	elif hold_time < kick_modes[1]:
@@ -40,6 +39,7 @@ func _physics_process(delta: float) -> void:
 	if ball:
 		ball_holder.global_position = player.model.ball_holder.global_position
 		ball.global_position = ball_holder.global_position
+		if player.mode != "player": return
 		if !player.using_move:
 			ball_curve_friction = ball.curve_friction
 			var pitch_up := clampf(player.spring_arm_3d.rotation.x, 0.0, PI / 2.0)
@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
 			if player.mode != "player": return
 			
 			if Input.is_action_pressed("m1"):
+				
+				SB.play_anim(player, "charge_kick", true)
 				player.shooting = true
 				if hold_time < 1:
 					hold_time += delta
@@ -65,6 +67,8 @@ func _physics_process(delta: float) -> void:
 					time_for_curve, curvature_force)
 			
 			elif Input.is_action_just_released("m1") and hold_time:
+				
+				SB.play_anim(player, "release kick", true, -1, 1.5)
 				player.model.set_modulate(Color(1,1,1,1), false)
 				player.shooting = false
 				if ball:
@@ -80,18 +84,18 @@ func _input(_event: InputEvent) -> void:
 		if Input.is_action_pressed("m1") and Input.is_action_pressed("m2") and !volleying:
 			can_grab = false
 			volleying = true
-			SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
+			#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
 			SB.play_anim(player, "volley", true, 0.1, 0.92)
 			await SB.wait(0.1)
-			SB.velocity(player, true, Vector3(0,2.2,0), 0.25, 0.9, 5, true, true)
+			SB.velocity(player, true, Vector3(0,3.2,0), 0.25, 0.9, 1, true, true)
 			await SB.wait(0.48)
 			can_grab = true
-			var x := await SB.hitbox_detailed(player, Vector3.ONE * 15, Vector3.ZERO, 0.05, \
+			var x := await SB.hitbox(player, Vector3.ONE * 6, Vector3(0,2.5,0), 0.1, \
 			SB.HitboxTargets.BALL)
-			SB.fov_change(player, 90, 75, 0.5)
+			#SB.fov_change(player, 90, 75, 0.5)
 			if x.collided != null:
 				SB.afterimage(player, 1, 0.1, 1.0, Color(1,1,0,0.5))
-				SB.play_audio("res://audio/power_kick.wav", 80, global_position)
+				SB.play_audio("res://audio/power_kick.wav", 80, self)
 				SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
 				for i in 2:
 					await get_tree().physics_frame

@@ -37,6 +37,7 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0
 mode = "dummy"
 role = "gk"
 team = "b"
+gravity = 70.0
 
 [node name="skill_hub" parent="gk_bot/UI" parent_id_path=PackedInt32Array(1029011470, 1235689310) index="1" unique_id=1130569324]
 skills = Array[ExtResource("4_88u14")]([])

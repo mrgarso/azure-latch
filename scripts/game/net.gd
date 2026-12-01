@@ -9,7 +9,7 @@ class_name Net
 @export var gk_dive_area := 4.0
 @export var gk_threshold := Vector3(gk_dive_area,100,gk_dive_area)
 @export var react_time := 0.25
-@export var distance_react_scale := 0.0003
+@export var distance_react_scale := 0.0055
 var ball_to_follow : Ball = null
 var gk_in_area := true
 var point_selected := 0
@@ -52,13 +52,19 @@ func predict_shot(traj:PackedVector3Array) -> void:
 	var ball_pos := field.match_ball.global_position
 	var gk_pos := gk_bot.global_position
 	var radius_sq := gk_dive_area * gk_dive_area
+	var net_size : AABB = $Cylinder_002.global_transform * $Cylinder_002.get_aabb()
 	
 	for point in traj:
+		if net_size.has_point(point): break
 		if point.distance_squared_to(global_position) <= radius_sq * 1.6:
 			saved_points.append(point)
-			break
+			ball_pos = point
 	if !saved_points.is_empty():
-		var time := (gk_pos.distance_squared_to(ball_pos) * distance_react_scale) * 1.125
+		field.match_ball.check_predict_points(saved_points)
+		var time := (horizontal_distance_to_ball() * distance_react_scale) * 1.125
+		if ball_pos.y > gk_pos.y:
+			gk_bot.jump()
+			await SB.wait(0.05)
 		await get_tree().create_timer(time).timeout
 		await gk_dive_from_traj(saved_points)
 
@@ -68,20 +74,16 @@ func gk_dive_from_traj(traj:PackedVector3Array) -> void:
 	var average_coords := Vector3()
 	for i in traj:
 		average_coords += i
-	var ball_pos := field.match_ball.global_position
-	var gk_pos := gk_bot.global_position
 	average_coords /= traj.size()
 	gk_bot.look_at(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 300))
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 300))
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
 func gk_dive(dir:Vector3) -> void:
 	saving = true
 	gk_bot.look_at(Vector3(dir.x, gk_bot.global_position.y, dir.z))
-	var ball_pos := field.match_ball.global_position
-	var gk_pos := gk_bot.global_position
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, gk_pos.distance_squared_to(ball_pos) * distance_react_scale * 900))
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 900))
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
@@ -102,6 +104,9 @@ func _physics_process(delta: float) -> void:
 		gk_bot.ball.global_position = gk_bot.ball_holder.global_position
 	
 	if ball_pos.distance_squared_to(global_position) <= 215.0 and gk_bot.ball == null:
+		if ball_pos.y > gk_bot.global_position.y:
+			gk_bot.jump()
+			await SB.wait(0.03)
 		await gk_dive(ball_pos)
 		if gk_bot.ball != null:
 			await get_tree().create_timer(0.5).timeout
@@ -126,6 +131,12 @@ func _physics_process(delta: float) -> void:
 		gk_bot.global_position = lerp(gk_bot.global_position, global_position, delta * 5)
 		if gk_bot.global_position.distance_to(global_position) < 10:
 			gk_throw()
+	
+
+func horizontal_distance_to_ball() -> float:
+	var ball_horizontal_location := field.match_ball.global_position
+	ball_horizontal_location.y = 0
+	return Vector3(global_position.x, 0, global_position.z).distance_to(ball_horizontal_location)
 	
 
 func gk_throw():
@@ -154,10 +165,11 @@ func _on_goal_area_area_entered(area: Area3D) -> void:
 	if !target.can_goal: return
 	SB.screen_flash(target.last_owner, Color(0.5,0.5,0.5, 0.4), 1.0)
 	SB.time_scale(0)
-	SB.play_audio("res://audio/goal1_first4s_fade.wav", 60, target.last_owner.global_position)
+	SB.play_audio("res://audio/goal1_first4s_fade.wav", 60, target.last_owner)
 	target.can_goal = false
 	while Engine.time_scale < 1:
 		await get_tree().physics_frame
 		SB.time_scale((Engine.time_scale + 0.001) * 1.005)
+	gk_bot.ball = target
 	SB.time_scale(1)
 	await SB.wait(0.65)

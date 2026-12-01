@@ -14,5 +14,5 @@ extends SkillBuilderBlock
 var last_result := {}
 
 func run(parent : Player = null, target : Player = null) -> void:
-	last_result = await SB.hitbox_detailed(parent, size, offset, duration, hit_target, \
+	last_result = await SB.hitbox(parent, size, offset, duration, hit_target, \
 			include_ball_holder, include_not_ball_holder, include_teammates, include_enemies)

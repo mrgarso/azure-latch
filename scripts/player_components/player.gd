@@ -92,16 +92,19 @@ func _physics_process(delta: float) -> void:
 		impulse_sum += imp.vec
 	for imp in impulses.filter(func(i): return i.override):
 		override_impulse_sum += imp.vec
-	
+	 
+	direction = Vector2.ZERO
 	if stun_time <= 0.0: handle_input(impulse_sum, override_impulse_sum)
+	direction += (Vector2(override_impulse_sum.x, override_impulse_sum.z))
 	
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or mode != "player" and stun_time <= 0.0:
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and mode == "player":
+		model.rotation.y = -PI
+	elif stun_time <= 0.0:
 		var flat_vel := Vector3(velocity.x, 0.0, velocity.z)
 		if flat_vel.length() > 0.1:
 			var target_angle := atan2(flat_vel.x, flat_vel.z)
 			model.rotation.y = lerp_angle(model.rotation.y, target_angle, 10.0 * delta)
-	else:
-		model.rotation.y = -PI
+	
 	movement = ((direction.x * sides) + (direction.y * forw)) * current_speed
 	var current: String = model.animation_player.current_animation
 	
@@ -115,10 +118,13 @@ func _physics_process(delta: float) -> void:
 		velocity.z = lerp(velocity.z, 0.0, delta * frict)
 		if current == "Run" or current == "":
 			SB.play_anim(self, "reset", true)
+	
 	if impulse_sum.y:
 		velocity.y = lerp(velocity.y, impulse_sum.y * current_speed, delta * accel)
+	
 	if override_impulse_sum.y:
 		velocity.y = lerp(velocity.y, override_impulse_sum.y * current_speed, delta * accel)
+	
 	if !is_on_floor():
 		velocity.y -= current_gravity * delta * 4
 		if current_air_time < air_time:
@@ -128,17 +134,20 @@ func _physics_process(delta: float) -> void:
 			current_air_time = 0.0
 	else:
 		is_on_ground = true
+	
 	if stun_time > 0.0: stun_time -= delta
 	move_and_slide()
 
 func handle_input(impulse_sum: Vector3, override_impulse_sum: Vector3) -> void:
 	if using_move:
 		direction = Vector2(impulse_sum.x, impulse_sum.z)
-	elif can_move and stun_time <= 0.0:
-		direction = (Input.get_vector("a", "d", "w", "s") * int(mode == "player")) + \
-		(Vector2(override_impulse_sum.x, override_impulse_sum.z))
+	elif can_move and stun_time <= 0.0 and mode == "player":
+		direction = Input.get_vector("a", "d", "w", "s")
 		if is_on_floor() and Input.is_action_pressed("space"):
-			velocity.y = (jump_speed) * int(mode == "player")
+			jump()
+
+func jump() -> void:
+	velocity.y = jump_speed
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if mode == "player":
@@ -154,17 +163,23 @@ func tackle(reset_pos := false, tack := false, side := "none") -> void:
 func tackled(perpetrator : Player = null, ragdoll := 80.0) -> void:
 	if dribbling:
 		if perpetrator: 
-			SB.velocity(self, true, global_position.direction_to(perpetrator.global_position) * 0.1, 0.5, 0.92, 40.0, true) 
+			var away := perpetrator.global_position.direction_to(global_position)
+			var push := global_transform.basis * away
+			SB.velocity(self, true, push * 0.1, 0.5, 0.92, 40.0, true) 
 			
-		SB.play_audio("res://audio/sandevistan1.wav", 120.0, global_position)
+		SB.play_audio("res://audio/sandevistan1.wav", 120.0, self)
 		SB.screen_flash(self)
 		return
 	stun_time += 1.0
 	SB.fov_change(self, 120, 90, 0.1)
-	if perpetrator: perpetrator.ball = ball
+	if perpetrator:
+		perpetrator.ball = ball
+		var away := perpetrator.global_position.direction_to(global_position)
+		var push := global_transform.basis.inverse() * away
+		SB.velocity(self, true, push * ragdoll, 0.5, 0.92, 40.0, true)
+	else:
+		SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 40.0, true)
 	ball = null
-	if perpetrator: SB.velocity(self, true, global_position.direction_to(perpetrator.global_position) * ragdoll, 0.5, 0.92, 40.0, true) 
-	else:SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 40.0, true)
 	SB.fov_change(self, 90, 75, 0.2)
 	await get_tree().physics_frame
 

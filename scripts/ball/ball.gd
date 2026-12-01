@@ -132,8 +132,8 @@ fast_rays := false) -> Dictionary:
 						if last_bounce >= 0.1:
 							var collider :Node3D= result.collider.get_parent()
 							if collider is Net:
-								SB.play_audio("res://audio/metalpipe.wav", velocity.length() + 20, collider.global_position)
-							SB.play_audio("res://audio/ball_kick_single.wav", velocity.length() + 20, global_position)
+								SB.play_audio("res://audio/metalpipe.wav", velocity.length() + 20, collider)
+							SB.play_audio("res://audio/ball_kick_single.wav", velocity.length() + 20, self)
 						last_bounce = 0.0
 				else:
 					pos += motion
@@ -357,7 +357,7 @@ func apply_impulse(direction := Vector3.ZERO,\
 	velocity += direction
 	curve_ref_dir = velocity.normalized()
 	if velocity.length() > 50:
-		SB.play_audio("res://audio/ball_passing_by.wav", velocity.length(), global_position)
+		SB.play_audio("res://audio/ball_passing_by.wav", velocity.length(), self)
 
 func local_curvature_radius(p0 := Vector3(), p1 := Vector3(), p2 := Vector3()) -> float:
 	var a := p0.distance_to(p1)

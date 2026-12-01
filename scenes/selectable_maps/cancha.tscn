@@ -19,23 +19,38 @@ sky = SubResource("Sky_ylqlw")
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(77.973526, 5.4561157, 123.015625)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dcsh"]
+size = Vector3(77.973526, 5.4561157, 123.015625)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 size = Vector3(10.9729, 26.16, 8.832837)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qdbw8"]
 size = Vector3(5.1726074, 38.126877, 55.987373)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_33fxd"]
+size = Vector3(5.1726074, 38.126877, 55.987373)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7tto2"]
 size = Vector3(1, 35.607224, 145.68433)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
+size = Vector3(40.003487, 20.28363, 2.1486053)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ylqlw"]
 size = Vector3(40.003487, 29.143433, 2.1486053)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ld4en"]
+size = Vector3(40.003487, 29.143433, 2.1486053)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ksopl"]
+size = Vector3(40.003487, 29.143433, 2.1486053)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8r2ki"]
+size = Vector3(8.210588, 29.143433, 2.1486053)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d0u6y"]
 size = Vector3(61.572327, 25.081848, 2.725586)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3gngh"]
-size = Vector3(1, 5.6395264, 3.671936)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fcnqv"]
 size = Vector3(1, 12.402939, 112.21582)
@@ -74,7 +89,7 @@ debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D14" type="CollisionShape3D" parent="StaticBody3D" unique_id=425791895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.22276, -2.6737957, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+shape = SubResource("BoxShape3D_7dcsh")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=158315812]
@@ -89,7 +104,7 @@ debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=706496182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.67594, 5.9834385, -34.906155)
-shape = SubResource("BoxShape3D_qdbw8")
+shape = SubResource("BoxShape3D_33fxd")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=443356702]
@@ -98,43 +113,33 @@ shape = SubResource("BoxShape3D_7tto2")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D" unique_id=1206585190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.74085, 12.163639, -56.884464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.19782, 7.7337375, -56.88446)
 shape = SubResource("BoxShape3D_57qmd")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="StaticBody3D" unique_id=1679142390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.329086, 2.87006, -56.938107)
-shape = SubResource("BoxShape3D_57qmd")
+shape = SubResource("BoxShape3D_ylqlw")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D9" type="CollisionShape3D" parent="StaticBody3D" unique_id=206124854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.896, 17.641846, -57.17519)
-shape = SubResource("BoxShape3D_57qmd")
+shape = SubResource("BoxShape3D_ld4en")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D10" type="CollisionShape3D" parent="StaticBody3D" unique_id=1579800458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.896, 10.561983, -60.749035)
-shape = SubResource("BoxShape3D_57qmd")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.896, 10.561983, -58.404133)
+shape = SubResource("BoxShape3D_ksopl")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D13" type="CollisionShape3D" parent="StaticBody3D" unique_id=1473643640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.896, 16.670809, -56.541523)
-shape = SubResource("BoxShape3D_57qmd")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.71858, 16.670809, -56.541523)
+shape = SubResource("BoxShape3D_8r2ki")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="StaticBody3D" unique_id=513367911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.3639, 12.040924, 11.968773)
 shape = SubResource("BoxShape3D_d0u6y")
-debug_color = Color(0, 0.6431373, 0.3019608, 1)
-
-[node name="CollisionShape3D11" type="CollisionShape3D" parent="StaticBody3D" unique_id=1858525802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84802, 2.3197632, -57.728577)
-shape = SubResource("BoxShape3D_3gngh")
-debug_color = Color(0, 0.6431373, 0.3019608, 1)
-
-[node name="CollisionShape3D12" type="CollisionShape3D" parent="StaticBody3D" unique_id=411931846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.96634, 2.3197632, -57.72332)
-shape = SubResource("BoxShape3D_3gngh")
 debug_color = Color(0, 0.6431373, 0.3019608, 1)
 
 [node name="CollisionShape3D15" type="CollisionShape3D" parent="StaticBody3D" unique_id=1114071725]

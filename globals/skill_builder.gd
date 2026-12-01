@@ -11,17 +11,17 @@ func _ready() -> void:
 	audio_holder.name = "audio_holder"
 	add_child(audio_holder)
 	for i in queantity_of_audios:
-		audio_holder.add_child(AudioStreamPlayer3D.new())
+		audio_holder.add_child(AudioPlayer.new())
 
-func play_audio(path : String, volume := 100.0, relative_to := Vector3()) -> void:
-	var selected :AudioStreamPlayer3D= audio_holder.get_child(current_audio)
+func play_audio(path : String, volume := 100.0, holder : Node3D = null) -> void:
+	var selected :AudioPlayer= audio_holder.get_child(current_audio)
 	current_audio = (current_audio + 1) % queantity_of_audios
 	if not ResourceLoader.exists(path):
 		print("no existe este audio manolo")
 	var audio := load(path) as AudioStream
 	selected.stream = audio
 	selected.volume_db = linear_to_db(volume / 100.0)
-	selected.global_position = relative_to
+	selected.holder = holder
 	selected.play()
 
 func velocity(target: Player,fade_out := false, direction := Vector3.ZERO, \
@@ -32,28 +32,31 @@ duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override 
 		target.current_gravity = custom_gravity
 	if reset_y:
 		target.velocity.y = 0.0
+	direction *= 2
 	imp.vec = direction
 	imp.override = override
+	imp.gravity = custom_gravity
 	target.impulses.append(imp)
-	if fade_out:
-		for i in (Engine.physics_ticks_per_second * duration):
+	for i in ceili(Engine.physics_ticks_per_second * duration):
+		await get_tree().physics_frame
+		if not is_instance_valid(target):
+			return
+		if imp.cleared:
+			break
+		if fade_out:
 			imp.vec *= decay
-			if imp.cleared:
-				break
-			await wait(0.005)
-	else:
-		for i in (Engine.physics_ticks_per_second * duration):
-			if imp.cleared:
-				break
-			await wait(0.005)
 	target.impulses.erase(imp)
-	if changed_gravity and is_equal_approx(target.current_gravity, custom_gravity):
+	if changed_gravity:
 		target.current_gravity = target.gravity
+		for other in target.impulses:
+			if not is_equal_approx(other.gravity, target.gravity):
+				target.current_gravity = other.gravity
 
 func clear_velocities(target : Player) -> void:
-	var impulses := target.impulses
-	for i in impulses:
-		i.cleared = true
+	for imp in target.impulses:
+		imp.cleared = true
+	target.impulses.clear()
+	target.current_gravity = target.gravity
 
 func play_anim(target : Player, anim_name : String, override := false, blend := -1.0, speed := 1.0) -> void:
 	var model := target.model
@@ -256,93 +259,74 @@ enum HitboxTargets {
 	BALL = 5
 }
 
-var hitbox_detailed_list := {
-		"collided":null,
-		"velocity":Vector3.ZERO,
-		"position":Vector3.ZERO,
-		"class": &""
-		}
+func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
+		duration := 1.0, target := HitboxTargets.BALL, include_ball_holder := false,
+		include_not_ball_holder := true, include_teammates := false,
+		include_enemies := true) -> Dictionary:
+	var shape := BoxShape3D.new()
+	shape.size = size
 
-func hitbox(parent: Player = null, size := Vector3.ONE * 10, offset := Vector3.ZERO, \
-duration := 1.0, target := HitboxTargets.BALL, include_ball_holder := false, \
-include_not_ball_holder := true, include_teammates := false, include_enemies := true) -> void:
+	# The Area3D is only for debug drawing; the query does the detection
 	var area := Area3D.new()
+	area.collision_layer = 0
+	area.collision_mask = 0
+	area.monitoring = false
+	area.monitorable = false
 	var collision := CollisionShape3D.new()
-	@warning_ignore("unused_variable")
-	var collided := false
-	var target_hit :Node3D= null
-	collision.shape = BoxShape3D.new() as BoxShape3D
+	collision.shape = shape
 	collision.position = offset
-	collision.debug_color = Color(0.5,0,1)
-	collision.shape.size = size
-	collision.disabled = !parent.can_grab_ball
-	area.set_collision_mask_value(1, false)
-	area.set_collision_mask_value(target, true)
+	collision.debug_color = Color(0.5, 0, 1)
 	area.add_child(collision)
 	parent.add_child(area)
-	for i in Engine.physics_ticks_per_second * duration:
-		if target == HitboxTargets.BALL and parent.ball != null: break
-		area.global_position = parent.global_position
-		collision.disabled = !parent.can_grab_ball
-		if area.get_overlapping_areas() and area.get_overlapping_areas()[0].get_parent() != parent:
-			collided = true
-			target_hit = area.get_overlapping_areas()[0].get_parent()
-			break
-		await wait(0.005)
-	delete(area, 0.0)
-	if target_hit is Ball:
-		parent.ball = target_hit
-		parent.ball.global_position = parent.grab_ball_area.ball_holder.global_position
 
-func hitbox_detailed(parent: Player = null, size := Vector3.ONE * 10, offset := Vector3.ZERO, \
-duration := 1.0, target := HitboxTargets.BALL, include_ball_holder := false, \
-include_not_ball_holder := true, include_teammates := false, include_enemies := true) -> Dictionary:
-	var area := Area3D.new()
-	var collision := CollisionShape3D.new()
-	@warning_ignore("unused_variable")
-	var collided := false
-	var target_hit :Node3D= null
-	collision.shape = BoxShape3D.new() as BoxShape3D
-	collision.position = offset
-	collision.debug_color = Color(0.5,0,1)
-	collision.shape.size = size
-	collision.disabled = !parent.can_grab_ball
-	area.set_collision_mask_value(1, false)
-	area.set_collision_mask_value(target, true)
-	area.add_child(collision)
-	parent.add_child(area)
 	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = collision.shape
+	query.shape = shape
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
-	query.collision_mask = area.collision_mask
-	for i in Engine.physics_ticks_per_second * duration:
-		if target == HitboxTargets.BALL and parent.ball != null: break
-		if parent.can_grab_ball:
-			area.global_position = parent.global_position
-			query.transform = collision.global_transform
-			var space_state := parent.get_world_3d().direct_space_state
-			for t in space_state.intersect_shape(query):
-				var other := (t.collider as Node).get_parent()
-				if other is Ball or (other is Player and _is_valid_target(other, parent, include_ball_holder,
-						include_not_ball_holder, include_teammates, include_enemies)):
-					target_hit = other
-					break
-			if target_hit: break
-	await wait(0.005)
-	delete(area, 0.0)
-	if target_hit is Ball:
-		parent.ball = target_hit
-		parent.ball.global_position = parent.grab_ball_area.ball_holder.global_position
-	if target_hit == null:
-		return hitbox_detailed_list
-	return {
-		"collided":target_hit,
-		"velocity":target_hit.velocity,
-		"position":target_hit.global_position,
-		"class":target_hit.get_script().get_global_name()
-		}
+	query.collision_mask = 1 << (target - 1)
 
+	var hit: Node3D = null
+	for i in ceili(Engine.physics_ticks_per_second * duration):
+		await get_tree().physics_frame
+		if not is_instance_valid(parent):
+			return _no_hit()
+		if target == HitboxTargets.BALL and parent.ball != null:
+			break
+		if not parent.can_grab_ball:
+			continue
+
+		query.transform = collision.global_transform
+		var space := parent.get_world_3d().direct_space_state
+		for result in space.intersect_shape(query):
+			var other: Node = result.collider.get_parent()
+			if other == parent:
+				continue
+			if other is Ball or (other is Player and _is_valid_target(other, parent,
+					include_ball_holder, include_not_ball_holder,
+					include_teammates, include_enemies)):
+				hit = other
+				break
+		if hit:
+			break
+
+	area.queue_free()
+	if hit == null:
+		return _no_hit()
+
+	# Capture the data before moving the ball
+	var info := {
+		"collided": hit,
+		"velocity": hit.velocity,
+		"position": hit.global_position,
+		"class": hit.get_script().get_global_name()
+	}
+	if hit is Ball:
+		parent.ball = hit
+		hit.global_position = parent.grab_ball_area.ball_holder.global_position
+	return info
+
+func _no_hit() -> Dictionary:
+	return {"collided": null, "velocity": Vector3.ZERO, "position": Vector3.ZERO, "class": &""}
 func _is_valid_target(target: Player, parent: Player, include_ball_holder: bool,
 		include_not_ball_holder: bool, include_teammates: bool, include_enemies: bool) -> bool:
 	if target == null or target == parent:
