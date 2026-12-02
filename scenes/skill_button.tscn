@@ -38,7 +38,10 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="skill_container" unique_id=1962152821]
+visible = false
 layout_mode = 2
+mouse_filter = 2
+color = Color(1, 0.37449613, 0.3078583, 0.5686275)
 
 [node name="top_text" type="Label" parent="." unique_id=1773995315]
 layout_mode = 0

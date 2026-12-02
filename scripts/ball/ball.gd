@@ -30,6 +30,7 @@ var current_owner : Player = null:
 	set(value):
 		current_owner = value
 		if value != null:
+			set_grab(false)
 			trajectory_mesh.mesh = null
 			marker.modulate = Color(1,1,1,0.25)
 			if value.role != "gk":
@@ -163,6 +164,8 @@ func _physics_process(delta: float) -> void:
 	if current_owner:
 		trajectory_mesh.global_position = global_position
 	else:
+		if global_position.y < -20:
+			global_position.y += 30
 		var result = simulate_step(global_position, velocity, delta, false, \
 			curvature, time_for_curvature, curvature_force, curve_elapsed, curve_ref_dir)
 		resting = (velocity.length() * speed_scale) < (resting_threshold * speed_scale)
@@ -349,6 +352,7 @@ var curve_ref_dir := Vector3.ZERO
 
 func apply_impulse(direction := Vector3.ZERO,\
  curve := Vector3.ZERO, curve_time := 1.0, curve_force := 1.0):
+	set_grab(false)
 	current_grab_cooldown = grab_cooldown
 	curve_elapsed = 0.0
 	curvature = curve

@@ -9,7 +9,7 @@ class_name Net
 @export var gk_dive_area := 4.0
 @export var gk_threshold := Vector3(gk_dive_area,100,gk_dive_area)
 @export var react_time := 0.25
-@export var distance_react_scale := 0.0055
+@export var distance_react_scale := 0.0045
 var ball_to_follow : Ball = null
 var gk_in_area := true
 var point_selected := 0

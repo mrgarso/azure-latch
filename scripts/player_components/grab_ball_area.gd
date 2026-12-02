@@ -105,7 +105,8 @@ func _input(_event: InputEvent) -> void:
 
 func _on_area_entered(area: Node3D) -> void:
 	var target :Node3D= area.get_parent()
-	if target is Ball and can_grab and ball == null and target.current_owner == null:
+	if target is Ball and can_grab and ball == null and target.current_owner == null and target.can_grab:
+		print("i grabbed something oyy")
 		target = target as Ball
 		player.ball = target
 		target.current_owner = player

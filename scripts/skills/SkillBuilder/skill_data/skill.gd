@@ -70,6 +70,8 @@ signal cooldown(value, name)
 var current_cooldown := 0.0
 
 func check_for_execution(player : Player) -> void:
+	if current_cooldown > 0.0:
+		await handle_cooldown()
 	if can_execute(player):
 		execute(player)
 
@@ -96,9 +98,12 @@ func execute(player : Player) -> void:
 			print("NO SPAMEES")
 			return
 		await script_to_trigger.use(player)
-		var end_msec := Time.get_ticks_msec() + int(cooldown_in_seconds * 1000.0)
 		current_cooldown = cooldown_in_seconds
-		while current_cooldown > 0.0:
+		await handle_cooldown()
+
+func handle_cooldown() ->void:
+	var end_msec := Time.get_ticks_msec() + int(cooldown_in_seconds * 1000.0)
+	while current_cooldown > 0.0:
 			await (Engine.get_main_loop() as SceneTree).process_frame
 			if no_cooldown:
 				current_cooldown = 0.0

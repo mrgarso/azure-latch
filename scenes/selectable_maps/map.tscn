@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c5gd1u2ydpyj3" path="res://scripts/skills/SkillBuilder/blocks/tackle_block.gd" id="6_fddjj"]
 [ext_resource type="Script" uid="uid://beuc1esv0016a" path="res://scripts/skills/SkillBuilder/blocks/wait_block.gd" id="7_i0i5j"]
 [ext_resource type="PackedScene" uid="uid://5uhpora435bo" path="res://scenes/net.tscn" id="8_678fj"]
+[ext_resource type="PackedScene" uid="uid://dgkpimpaostrx" path="res://scenes/spawn_point.tscn" id="9_l10d0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xfga"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -50,12 +51,10 @@ metadata/_custom_type_script = "uid://g20fb3vbnbn"
 
 [sub_resource type="Resource" id="Resource_be0no"]
 script = ExtResource("7_i0i5j")
-time_in_frames = 120
 metadata/_custom_type_script = "uid://beuc1esv0016a"
 
 [sub_resource type="Resource" id="Resource_blm8a"]
 script = ExtResource("7_i0i5j")
-time_in_frames = 120
 metadata/_custom_type_script = "uid://beuc1esv0016a"
 
 [sub_resource type="Resource" id="Resource_jh32y"]
@@ -144,3 +143,5 @@ team = "b"
 
 [node name="net" parent="." unique_id=1124086004 instance=ExtResource("8_678fj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.586838, 0, -26.26786)
+
+[node name="spawn_point" parent="." unique_id=412317580 instance=ExtResource("9_l10d0")]

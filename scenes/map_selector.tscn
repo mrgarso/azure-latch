@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c2x6tlskxxnmw"]
+
+[sub_resource type="GDScript" id="GDScript_g4v7s"]
+script/source = "extends Control
+
+const LEVELS_PATH := \"res://scenes/selectable_maps/\"
+
+@export var container: VBoxContainer
+
+func _ready() -> void:
+	var levels := get_level_paths(LEVELS_PATH)
+	for path in levels:
+		var button := Button.new()
+		button.text = path.get_file().get_basename().capitalize()
+		button.pressed.connect(_on_level_pressed.bind(path))
+		container.add_child(button)
+
+func get_level_paths(dir_path: String) -> Array[String]:
+	var result: Array[String] = []
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		push_error(\"Can't open \" + dir_path)
+		return result
+	
+	for file_name in dir.get_files():
+		file_name = file_name.trim_suffix(\".remap\")
+		if file_name.ends_with(\".tscn\") or file_name.ends_with(\".scn\"):
+			result.append(dir_path.path_join(file_name))
+	
+	result.sort()
+	return result
+
+func _on_level_pressed(path: String) -> void:
+	get_tree().change_scene_to_file(path)
+"
+
+[node name="map_selector" type="Control" unique_id=991187830 node_paths=PackedStringArray("container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_g4v7s")
+container = NodePath("VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1916415949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1

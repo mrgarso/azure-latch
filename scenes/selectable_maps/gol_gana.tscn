@@ -47,4 +47,4 @@ shape = SubResource("ConcavePolygonShape3D_1p6rh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.642471)
 
 [node name="ball" parent="." unique_id=251572601 instance=ExtResource("3_abivb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9087372, -9.254783)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.114084, -9.254783)

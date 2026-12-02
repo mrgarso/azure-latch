@@ -20,6 +20,10 @@ alignment = 1
 layout_mode = 2
 text = "CONTINUE"
 
+[node name="RELOAD" type="Button" parent="pause_buttons" unique_id=267864046]
+layout_mode = 2
+text = "RELOAD"
+
 [node name="OPTIONS" type="Button" parent="pause_buttons" unique_id=872012791]
 layout_mode = 2
 text = "OPTIONS"
@@ -36,5 +40,6 @@ size_flags_vertical = 4
 alignment = 1
 
 [connection signal="pressed" from="pause_buttons/CONTINUE" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="pause_buttons/RELOAD" to="." method="_on_reload_pressed"]
 [connection signal="pressed" from="pause_buttons/OPTIONS" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="pause_buttons/QUIT" to="." method="_on_continue_3_pressed"]

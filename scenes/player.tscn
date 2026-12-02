@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b43wu3yraw8dv" path="res://scripts/player_components/grab_ball_area.gd" id="4_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://8h2yfbfl2to5" path="res://assets/3d_assets/scenes/body.tscn" id="6_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://b824ncaeuxk6r" path="res://assets/WhatsApp Image 2026-07-30 at 9.23.18 PM.jpeg" id="7_smehm"]
+[ext_resource type="Texture2D" uid="uid://c6s8msi6halch" path="res://icon.svg" id="8_oprun"]
 [ext_resource type="Texture2D" uid="uid://u5a0wpx5ek68" path="res://assets/white-stucco-wall_1194-6992.jpg" id="8_smehm"]
 [ext_resource type="Script" uid="uid://iv6dq0eynq63" path="res://scripts/console/console.gd" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://lhld7nck63jh" path="res://scripts/skills/movement.gd" id="9_y4r1p"]
@@ -29,7 +30,6 @@ font_size = 27
 [sub_resource type="Resource" id="Resource_88vyk"]
 script = ExtResource("2_y4r1p")
 skill_name = "Direct"
-cooldown_in_seconds = 3.0
 key_bind = "1"
 top_text = "shot"
 script_to_trigger = ExtResource("11_3v2ag")
@@ -41,7 +41,6 @@ skill_name = "naruhaya forward"
 key_bind = "2"
 top_text = "dash"
 script_to_trigger = ExtResource("12_jej6c")
-no_cooldown = true
 metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 
 [sub_resource type="Resource" id="Resource_as2as"]
@@ -238,6 +237,25 @@ label_settings = SubResource("LabelSettings_yf5fn")
 layout_mode = 2
 text = "B:0"
 label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="crosshair" type="TextureRect" parent="UI/Control" unique_id=783682371]
+modulate = Color(0, 0.8135818, 0.12672749, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.045, 0.04)
+offset_transform_scale = Vector2(-0.04, -0.04)
+texture = ExtResource("8_oprun")
 
 [node name="skill_hub" parent="UI" unique_id=1130569324 node_paths=PackedStringArray("player") instance=ExtResource("11_d2wvv")]
 player = NodePath("../..")

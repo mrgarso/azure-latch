@@ -265,8 +265,6 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 		include_enemies := true) -> Dictionary:
 	var shape := BoxShape3D.new()
 	shape.size = size
-
-	# The Area3D is only for debug drawing; the query does the detection
 	var area := Area3D.new()
 	area.collision_layer = 0
 	area.collision_mask = 0
@@ -278,13 +276,13 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 	collision.debug_color = Color(0.5, 0, 1)
 	area.add_child(collision)
 	parent.add_child(area)
-
+	
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	query.collision_mask = 1 << (target - 1)
-
+	
 	var hit: Node3D = null
 	for i in ceili(Engine.physics_ticks_per_second * duration):
 		await get_tree().physics_frame
@@ -294,7 +292,9 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 			break
 		if not parent.can_grab_ball:
 			continue
-
+		if parent.get_world_3d() == null:
+			return _no_hit()
+		
 		query.transform = collision.global_transform
 		var space := parent.get_world_3d().direct_space_state
 		for result in space.intersect_shape(query):
@@ -308,12 +308,11 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 				break
 		if hit:
 			break
-
+	
 	area.queue_free()
 	if hit == null:
 		return _no_hit()
-
-	# Capture the data before moving the ball
+	
 	var info := {
 		"collided": hit,
 		"velocity": hit.velocity,

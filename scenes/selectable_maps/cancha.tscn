@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://y0gujttlthro"]
 
 [ext_resource type="Script" uid="uid://ccpf84d3amc5" path="res://scripts/maps/map.gd" id="1_gwesh"]
-[ext_resource type="PackedScene" uid="uid://bree6otjbbacf" path="res://scenes/selectable_maps/estadio_ru.tscn" id="2_7dcsh"]
+[ext_resource type="PackedScene" uid="uid://bree6otjbbacf" path="res://scenes/estadio_ru.tscn" id="2_7dcsh"]
 [ext_resource type="PackedScene" uid="uid://digb62ssmrr0e" path="res://scenes/ball.tscn" id="3_33fxd"]
 [ext_resource type="PackedScene" uid="uid://5uhpora435bo" path="res://scenes/net.tscn" id="4_7dcsh"]
 
@@ -55,10 +55,11 @@ size = Vector3(61.572327, 25.081848, 2.725586)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fcnqv"]
 size = Vector3(1, 12.402939, 112.21582)
 
-[node name="Field" type="Node3D" unique_id=503094707 node_paths=PackedStringArray("match_ball")]
+[node name="Field" type="Node3D" unique_id=503094707 node_paths=PackedStringArray("match_ball", "spawn_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.79139, 0)
 script = ExtResource("1_gwesh")
 match_ball = NodePath("ball")
+spawn_camera = NodePath("spawn_camera")
 metadata/_custom_type_script = "uid://ccpf84d3amc5"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1551533101]
@@ -148,3 +149,6 @@ shape = SubResource("BoxShape3D_fcnqv")
 
 [node name="net" parent="." unique_id=1124086004 instance=ExtResource("4_7dcsh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.29584, 0, -124.0909)
+
+[node name="spawn_camera" type="Camera3D" parent="." unique_id=338032252]
+transform = Transform3D(0.83340484, 0.34979457, -0.4278786, 0, 0.7742126, 0.6329256, 0.55266297, -0.5274833, 0.6452325, -22.82793, 111.055725, 160.96532)

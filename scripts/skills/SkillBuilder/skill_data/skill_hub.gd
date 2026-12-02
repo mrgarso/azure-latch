@@ -67,4 +67,3 @@ func check_input() -> void:
 	for i in skills:
 		if Input.is_action_just_pressed(i.key_bind) and i.current_cooldown <= 0.0:
 			await i.check_for_execution(player)
-			i.current_cooldown += i.cooldown_in_seconds

@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://b2butjlywn8ng"]
+
+[ext_resource type="Texture2D" uid="uid://tsk5qnanab6k" path="res://assets/char_icons/png_files/isagi_icon.png" id="1_jm2d8"]
+[ext_resource type="Texture2D" uid="uid://c6s8msi6halch" path="res://icon.svg" id="2_3wvww"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o5clv"]
+load_path = "res://.godot/imported/isagi_icon.png-8e08d1f3ef46e63534af80cbc6e68c91.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 59
+
+[sub_resource type="LabelSettings" id="LabelSettings_psxia"]
+font_size = 77
+
+[node name="spawn_selector" type="PanelContainer" unique_id=761680059]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -371.0
+offset_top = -183.0
+offset_right = 371.0
+offset_bottom = 183.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=596820434]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=437321245]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1476648506]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=654281285]
+layout_mode = 2
+texture = ExtResource("1_jm2d8")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer" unique_id=1588794682]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer" unique_id=1779841574]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=745943036]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=31803238]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1004749361]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1982493865]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1806347980]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1551310142]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=21058694]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1645629119]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=2060399531]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer3" unique_id=990542242]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=721418948]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=1660712728]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/VBoxContainer2/HBoxContainer4" unique_id=777421075]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_o5clv")
+stretch_mode = 0
+flip_h = true
+
+[node name="VSlider" type="VSlider" parent="VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1988911930]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1260783601]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1146389620]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=170992155]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("2_3wvww")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=480895008]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer" unique_id=1529553877]
+layout_mode = 2
+text = "ISAGI"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer" unique_id=1583050358]
+layout_mode = 2
+text = "CF"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1746395081]
+layout_mode = 2
+text = "PLAY!"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1482280912]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer2" unique_id=304385196]
+layout_mode = 2
+
+[node name="t_sign" type="Label" parent="VBoxContainer/HBoxContainer2/PanelContainer" unique_id=1303907641]
+layout_mode = 2
+text = " T "
+label_settings = SubResource("LabelSettings_psxia")
+
+[node name="t_description" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1389516651]
+layout_mode = 2
+text = "metavision:
+gives small speed boost and
+provides info about the match"
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/HBoxContainer2" unique_id=372143879]
+layout_mode = 2
+
+[node name="t_sign" type="Label" parent="VBoxContainer/HBoxContainer2/PanelContainer2" unique_id=1011018070]
+layout_mode = 2
+text = " P "
+label_settings = SubResource("LabelSettings_psxia")
+
+[node name="p_description" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=328273253]
+layout_mode = 2
+text = "metavision:
+gives small speed boost and
+provides info about the match"

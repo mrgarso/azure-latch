@@ -7,6 +7,7 @@ const PLAYER_REF :Resource= preload("res://scenes/player.tscn")
 @onready var current_match_seconds := match_seconds
 @export var match_seconds := 360.0
 @export var match_ball : Ball = null
+@export var spawn_camera : Camera3D
 var players : Array[Player]
 var goal_scored := false
 var positions := []
@@ -26,7 +27,9 @@ func get_players() -> Array[Player]:
 	return list
 
 func _ready() -> void:
-	add_player("hola_mundo")
+	if spawn_camera:
+		print("camera")
+	add_player("")
 
 @warning_ignore("unused_parameter")
 func goal(goaler : Player, amount : int, reset := false, \
@@ -47,7 +50,6 @@ func add_player(id :String) -> void:
 	add_child(player_inst)
 	player_inst.name = Online.name_id
 	player_inst.global_position.y += 5
-	player_inst.global_position.x += 125
 	players = get_players()
 	if match_ball == null:
 		for i in get_children():
