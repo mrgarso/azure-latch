@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://c5gd1u2ydpyj3" path="res://scripts/skills/SkillBuilder/blocks/tackle_block.gd" id="6_fddjj"]
 [ext_resource type="Script" uid="uid://beuc1esv0016a" path="res://scripts/skills/SkillBuilder/blocks/wait_block.gd" id="7_i0i5j"]
 [ext_resource type="PackedScene" uid="uid://5uhpora435bo" path="res://scenes/net.tscn" id="8_678fj"]
-[ext_resource type="PackedScene" uid="uid://dgkpimpaostrx" path="res://scenes/spawn_point.tscn" id="9_l10d0"]
+[ext_resource type="PackedScene" uid="uid://b2butjlywn8ng" path="res://scenes/spawn_selector.tscn" id="9_l10d0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xfga"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -63,10 +63,11 @@ preset_name = "tackle_dummy"
 elements = Array[ExtResource("5_0lk7n")]([SubResource("Resource_be0no"), SubResource("Resource_jej6c"), SubResource("Resource_blm8a")])
 metadata/_custom_type_script = "uid://g20fb3vbnbn"
 
-[node name="map" type="Node3D" unique_id=1095926456 node_paths=PackedStringArray("match_ball")]
+[node name="map" type="Node3D" unique_id=1095926456 node_paths=PackedStringArray("match_ball", "spawn_camera")]
 script = ExtResource("1_yrobx")
 match_seconds = 120.0
 match_ball = NodePath("ball")
+spawn_camera = NodePath("spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport/Camera3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2097212809]
 environment = SubResource("Environment_gldc4")
@@ -144,4 +145,11 @@ team = "b"
 [node name="net" parent="." unique_id=1124086004 instance=ExtResource("8_678fj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.586838, 0, -26.26786)
 
-[node name="spawn_point" parent="." unique_id=412317580 instance=ExtResource("9_l10d0")]
+[node name="spawn_selector" parent="." unique_id=761680059 node_paths=PackedStringArray("camera_3d") instance=ExtResource("9_l10d0")]
+camera_3d = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport/Camera3D")
+
+[node name="Camera3D" parent="spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(761680059, 596148039) index="0" unique_id=1511952829]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.355154, 11.253454, 3.2022915)
+fov = 140.7
+
+[editable path="spawn_selector"]

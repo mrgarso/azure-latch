@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b2butjlywn8ng"]
 
+[ext_resource type="Script" uid="uid://gm1qanqt3fsq" path="res://scripts/maps/spawn_selector.gd" id="1_3wvww"]
 [ext_resource type="Texture2D" uid="uid://tsk5qnanab6k" path="res://assets/char_icons/png_files/isagi_icon.png" id="1_jm2d8"]
-[ext_resource type="Texture2D" uid="uid://c6s8msi6halch" path="res://icon.svg" id="2_3wvww"]
+[ext_resource type="Texture2D" uid="uid://k12whry0hwmn" path="res://assets/[CITYPNG.COM]Reticle Crosshair Red Icon FREE PNG - 700x700.png" id="3_o5clv"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o5clv"]
 load_path = "res://.godot/imported/isagi_icon.png-8e08d1f3ef46e63534af80cbc6e68c91.ctex"
@@ -11,6 +12,42 @@ font_size = 59
 
 [sub_resource type="LabelSettings" id="LabelSettings_psxia"]
 font_size = 77
+
+[sub_resource type="Animation" id="Animation_jm2d8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 550)]
+}
+
+[sub_resource type="Animation" id="Animation_3wvww"]
+resource_name = "pop_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 550), Vector2(0, -100), Vector2(0, 20), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o5clv"]
+_data = {
+&"RESET": SubResource("Animation_jm2d8"),
+&"pop_up": SubResource("Animation_3wvww")
+}
 
 [node name="spawn_selector" type="PanelContainer" unique_id=761680059]
 anchors_preset = 8
@@ -24,6 +61,9 @@ offset_right = 371.0
 offset_bottom = 183.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 550)
+script = ExtResource("1_3wvww")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=596820434]
 layout_mode = 2
@@ -124,10 +164,22 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1146389620]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=170992155]
-custom_minimum_size = Vector2(200, 200)
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=667508106]
+custom_maximum_size = Vector2(200, 300)
 layout_mode = 2
-texture = ExtResource("2_3wvww")
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer" unique_id=596148039]
+handle_input_locally = false
+size = Vector2i(200, 250)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1511952829]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport/Camera3D" unique_id=2006482986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4201589)
+pixel_size = 0.005
+texture = ExtResource("3_o5clv")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=480895008]
 layout_mode = 2
@@ -161,7 +213,8 @@ label_settings = SubResource("LabelSettings_psxia")
 layout_mode = 2
 text = "metavision:
 gives small speed boost and
-provides info about the match"
+provides info about the match
+"
 
 [node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/HBoxContainer2" unique_id=372143879]
 layout_mode = 2
@@ -173,6 +226,13 @@ label_settings = SubResource("LabelSettings_psxia")
 
 [node name="p_description" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=328273253]
 layout_mode = 2
-text = "metavision:
-gives small speed boost and
-provides info about the match"
+text = "Isagi Yoichi is a well rounded striker
+equipped with a shot and a dash on his
+base moveset, primarily using their
+brain to strategize and win the match"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=741142245]
+libraries/ = SubResource("AnimationLibrary_o5clv")
+autoplay = &"pop_up"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer3/Button" to="." method="_on_button_pressed"]

@@ -29,7 +29,8 @@ func get_players() -> Array[Player]:
 func _ready() -> void:
 	if spawn_camera:
 		print("camera")
-	add_player("")
+	else:
+		add_player("")
 
 @warning_ignore("unused_parameter")
 func goal(goaler : Player, amount : int, reset := false, \
@@ -45,11 +46,12 @@ func _process(delta: float) -> void:
 	pass
 
 @warning_ignore("unused_parameter")
-func add_player(id :String) -> void:
+func add_player(id :String, pos := Vector3(), rot := Vector3()) -> void:
 	var player_inst :Player= PLAYER_REF.instantiate()
 	add_child(player_inst)
 	player_inst.name = Online.name_id
-	player_inst.global_position.y += 5
+	player_inst.global_position = pos
+	player_inst.rotation = rot
 	players = get_players()
 	if match_ball == null:
 		for i in get_children():

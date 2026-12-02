@@ -137,6 +137,7 @@ func apply_interp(kind: Interp, t: float) -> float:
 
 func fov_change(target: Player, from := 75.0, to := 75.0, duration := 1.0, kind := Interp.LINEAR) -> void:
 	var camera: Camera3D = target.get_node("shoulder/SpringArm3D/Camera3D")
+	if camera == null: return
 	if camera.has_meta("fov_tween"):
 		var old: Tween = camera.get_meta("fov_tween")
 		if old and old.is_valid():
@@ -146,6 +147,7 @@ func fov_change(target: Player, from := 75.0, to := 75.0, duration := 1.0, kind 
 	camera.set_meta("fov_tween", tween)
 	tween.tween_method(
 		func(t: float):
+			if camera == null: return
 			camera.fov = lerpf(from, to, apply_interp(kind, t)),
 			0.0, 1.0, duration
 	)
@@ -242,7 +244,7 @@ func fade_and_hide(mesh_inst: MeshInstance3D, duration := 0.5) -> void:
 
 func show(mesh_inst: MeshInstance3D) -> void:
 	var mat := mesh_inst.material_override as StandardMaterial3D
-	if mat == null:
+	if mat == null or mesh_inst == null:
 		return
 	mat.albedo_color.a = 1.0
 	var tween := create_tween()

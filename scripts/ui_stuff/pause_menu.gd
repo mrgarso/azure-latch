@@ -8,9 +8,9 @@ func _on_continue_pressed() -> void:
 	player.pause(true)
 
 func _on_reload_pressed() -> void:
-	var current_scene := get_tree().current_scene.scene_file_path
-	
-	get_tree().call_deferred("change_scene_to_file",current_scene)
+	Engine.time_scale = 1.0
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 func _on_options_pressed() -> void:
 	make_visible(null)
