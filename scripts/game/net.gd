@@ -165,7 +165,7 @@ func _on_goal_area_area_entered(area: Area3D) -> void:
 	if !target.can_goal: return
 	SB.screen_flash(target.last_owner, Color(0.5,0.5,0.5, 0.4), 1.0)
 	SB.time_scale(0)
-	SB.play_audio("res://audio/goal1_first4s_fade.wav", 60, target.last_owner)
+	SB.play_audio("res://audio/goal1_first4s_fade.wav", 30, target.last_owner)
 	target.can_goal = false
 	while Engine.time_scale < 1:
 		await get_tree().physics_frame

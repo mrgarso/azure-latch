@@ -13,16 +13,17 @@ func _ready() -> void:
 	for i in queantity_of_audios:
 		audio_holder.add_child(AudioPlayer.new())
 
-func play_audio(path : String, volume := 100.0, holder : Node3D = null) -> void:
+func play_audio(path : String, volume := 100.0, holder : Node3D = null, type := "sfx") -> void:
 	var selected :AudioPlayer= audio_holder.get_child(current_audio)
 	current_audio = (current_audio + 1) % queantity_of_audios
 	if not ResourceLoader.exists(path):
 		print("no existe este audio manolo")
 	var audio := load(path) as AudioStream
+	selected.type = type
 	selected.stream = audio
 	selected.volume_db = linear_to_db(volume / 100.0)
 	selected.holder = holder
-	selected.play()
+	selected.start.emit()
 
 func velocity(target: Player,fade_out := false, direction := Vector3.ZERO, \
 duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override := false, reset_y := false) -> void:
