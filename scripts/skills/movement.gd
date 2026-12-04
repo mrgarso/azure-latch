@@ -10,7 +10,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	
 	if !player.using_move and player.mode == "player":
 		if Input.is_action_just_pressed("q"):
-			dribble()
+			dribble(0.3)
 		if Input.is_action_just_pressed("e"):
 			tackle_and_dash(false, false)
 
@@ -84,6 +84,8 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 			_:
 				pass
 	if dir == 0 and player.ball == null:
+		if "tackle" in player.cooldown_holder.cooldowns:
+			return
 		player.using_move = true
 		SB.play_anim(player, "tackle", true, 0.1, 0.8)
 		var tackle_duration := 0.9
@@ -108,27 +110,34 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 			(Engine.time_scale / Engine.physics_ticks_per_second) * 1, SB.HitboxTargets.PLAYERS, \
 			true, false, false, true)
 			if player.ball != null or headed_ball:
-				headed_ball = false
 				SB.velocity(player, true, Vector3(0,0,-2), 0.1, 0.5, 40.0, true)
 				SB.play_anim(player, "got_ball", true)
+				if !player.is_on_floor():
+					player.grab_ball_area.header(player.ball)
 				break
 		if reset_position: player.global_position = init_pos
 		SB.clear_velocities(player)
 		player.using_move = false
+		player.cooldown_holder.add_cooldown("tackle", 2.0)
 		return
-	SB.velocity(get_parent(), true, Vector3(dir * 5,0,0), 0.1, 0.8, 40.0, true)
+	if "side_dash" in player.cooldown_holder.cooldowns:
+		return
+	SB.velocity(get_parent(), true, Vector3(dir * 7.5,0,0), 0.1, 0.8, 40.0, true)
+	player.cooldown_holder.add_cooldown("side_dash", 2.0)
 
 func dribble(dribble_time := 1.0) -> void:
-	
+	if "dribble" in player.cooldown_holder.cooldowns or player.dribbling:
+		return
 	if player.ball == null: return
 	SB.play_anim(player, "dribble", true, 0.1, 1.1)
 	player.dribbling = true
 	var dir := Vector3(Input.get_axis("a","d"), 0 , Input.get_axis("w", "s"))
 	var dash_duration := 0.1
-	await SB.velocity(player, true, dir * 30, dash_duration, 0.4, 40.0, true)
+	await SB.velocity(player, true, dir * 40, dash_duration, 0.625, 40.0, true)
 	if (dribble_time - dash_duration >= 0): 
 		await SB.wait(dribble_time - dash_duration)
 	player.dribbling = false
+	player.cooldown_holder.add_cooldown("dribble", 2.0)
 
 func jump() -> void:
 	pass

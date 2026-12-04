@@ -1,4 +1,5 @@
 extends Area3D
+class_name GrabBallArea
 
 signal ball_headed
 
@@ -103,20 +104,19 @@ func _input(_event: InputEvent) -> void:
 			await SB.wait(0.33)
 			volleying = false
 
+func header(target : Ball) -> void:
+	target.global_position = ball_header_holder.global_position
+	SB.kick(player, Vector3(0,-0.5,1), 30.0, true, shot_speed, \
+	false, Vector3(), 0.0, 0.0)
+
 func _on_area_entered(area: Node3D) -> void:
 	var target :Node3D= area.get_parent()
 	if target is Ball and can_grab and ball == null and target.current_owner == null and target.can_grab:
-		print("i grabbed something oyy")
 		target = target as Ball
 		player.ball = target
 		target.current_owner = player
-		if !player.is_on_floor() and !player.using_move and !target.resting and !volleying:
-			target.global_position = ball_header_holder.global_position
-			player.moves.headed_ball = true
-			SB.kick(player, Vector3(0,-0.5,1), 30.0, true, shot_speed, \
-			false, Vector3(), 0.0, 0.0)
-			ball_headed.emit()
-
+		if !player.is_on_floor() and !player.using_move and !volleying:
+			header(target)
 
 func _on_area_exited(area: Node3D) -> void:
 	var _target :Node3D= area.get_parent()

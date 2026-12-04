@@ -27,9 +27,7 @@ func get_players() -> Array[Player]:
 	return list
 
 func _ready() -> void:
-	if spawn_camera:
-		print("camera")
-	else:
+	if !spawn_camera:
 		add_player("")
 
 @warning_ignore("unused_parameter")

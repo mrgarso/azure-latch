@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ccpf84d3amc5" path="res://scripts/maps/map.gd" id="1_abivb"]
 [ext_resource type="PackedScene" uid="uid://5uhpora435bo" path="res://scenes/net.tscn" id="2_1yold"]
 [ext_resource type="PackedScene" uid="uid://digb62ssmrr0e" path="res://scenes/ball.tscn" id="3_abivb"]
+[ext_resource type="PackedScene" uid="uid://b2butjlywn8ng" path="res://scenes/spawn_selector.tscn" id="4_1p6rh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1p6rh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,8 +22,9 @@ size = Vector3(5000, 20, 5000)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1p6rh"]
 data = PackedVector3Array(-2500, 10, 2500, 2500, 10, 2500, -2500, -10, 2500, 2500, 10, 2500, 2500, -10, 2500, -2500, -10, 2500, 2500, 10, -2500, -2500, 10, -2500, 2500, -10, -2500, -2500, 10, -2500, -2500, -10, -2500, 2500, -10, -2500, 2500, 10, 2500, 2500, 10, -2500, 2500, -10, 2500, 2500, 10, -2500, 2500, -10, -2500, 2500, -10, 2500, -2500, 10, -2500, -2500, 10, 2500, -2500, -10, -2500, -2500, 10, 2500, -2500, -10, 2500, -2500, -10, -2500, 2500, 10, 2500, -2500, 10, 2500, 2500, 10, -2500, -2500, 10, 2500, -2500, 10, -2500, 2500, 10, -2500, -2500, -10, 2500, 2500, -10, 2500, -2500, -10, -2500, 2500, -10, 2500, 2500, -10, -2500, -2500, -10, -2500)
 
-[node name="gol_gana" type="Node3D" unique_id=2046111180]
+[node name="gol_gana" type="Node3D" unique_id=2046111180 node_paths=PackedStringArray("spawn_camera")]
 script = ExtResource("1_abivb")
+spawn_camera = NodePath("spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport/Camera3D")
 metadata/_custom_type_script = "uid://ccpf84d3amc5"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=190256839]
@@ -47,4 +49,11 @@ shape = SubResource("ConcavePolygonShape3D_1p6rh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.642471)
 
 [node name="ball" parent="." unique_id=251572601 instance=ExtResource("3_abivb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.114084, -9.254783)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.337399, -2.0972352)
+
+[node name="spawn_selector" parent="." unique_id=761680059 instance=ExtResource("4_1p6rh")]
+
+[node name="Camera3D" parent="spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(761680059, 596148039) index="0" unique_id=1511952829]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.847564, 0)
+
+[editable path="spawn_selector"]

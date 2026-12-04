@@ -154,12 +154,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.29584, 0, -124.0909)
 [node name="spawn_camera" type="Camera3D" parent="." unique_id=338032252]
 transform = Transform3D(0.83340484, 0.34979457, -0.4278786, 0, 0.7742126, 0.6329256, 0.55266297, -0.5274833, 0.6452325, -22.82793, 111.055725, 160.96532)
 
-[node name="spawn_selector" parent="." unique_id=761680059 node_paths=PackedStringArray("camera_3d") instance=ExtResource("5_33fxd")]
-camera_3d = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport/Camera3D")
+[node name="spawn_selector" parent="." unique_id=761680059 instance=ExtResource("5_33fxd")]
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera3D" parent="spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(761680059, 596148039) index="0" unique_id=1511952829]
 transform = Transform3D(1, 1.7484555e-07, 0, 7.642742e-15, -4.371139e-08, 1, 1.7484555e-07, -1, -4.371139e-08, 155.06454, 1.1484814, 20.066114)
-fov = 138.9
 
 [editable path="spawn_selector"]

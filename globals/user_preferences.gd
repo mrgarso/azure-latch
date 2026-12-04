@@ -6,7 +6,7 @@ const SAVE_PATH := "user://preferences.cfg"
 var sens := 0.001
 var sens_scale := 1.0
 var ui_scale := 1.0
-var master_volume := 1.0
+var master_volume := 0.25
 var sound_volume := 1.0
 var music_volume := 1.0
 

@@ -8,7 +8,6 @@ var type := ""
 
 func _ready() -> void:
 	start.connect(func():
-		print(UsP.master_volume)
 		volume_linear *= UsP.master_volume
 		match type:
 			"sfx":

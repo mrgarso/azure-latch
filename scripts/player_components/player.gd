@@ -17,13 +17,14 @@ class_name Player
 @export var ball_holder: Node3D
 @export var model: Model
 @export var spring_arm_3d: SpringArm3D
-@export var grab_ball_area: Area3D
+@export var grab_ball_area: GrabBallArea
 @export var fps_label: Label
 @export var moves: Movement
 @export var ui: Ui
 @export var console_manager: CanvasLayer
 @export var screen_effects: CanvasLayer
 @export var pause_menu: PauseMenu
+@export var cooldown_holder: CooldownHolder
 
 var is_on_ground := true
 var stun_time := 0.0
@@ -165,7 +166,7 @@ func tackled(perpetrator : Player = null, ragdoll := 80.0) -> void:
 		if perpetrator: 
 			var away := perpetrator.global_position.direction_to(global_position)
 			var push := global_transform.basis * away
-			SB.velocity(self, true, push * 0.1, 0.5, 0.92, 40.0, true) 
+			SB.velocity(self, true, push * 0.025, 0.5, 0.92, 40.0, true) 
 			
 		SB.play_audio("res://audio/sandevistan1.wav", 120.0, self)
 		SB.screen_flash(self)

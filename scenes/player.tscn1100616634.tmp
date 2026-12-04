@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://cqi7fxayfxs8i"]
+
+[ext_resource type="Script" uid="uid://cud45m48x82jv" path="res://scripts/player_components/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://dq88e81rau26s" path="res://scenes/ui_stuff/pause_menu.tscn" id="2_f1ej7"]
+[ext_resource type="Script" uid="uid://b4unfxy572sqc" path="res://scripts/player_components/camera_3d.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://dnuq7v7hmquav" path="res://scripts/skills/SkillBuilder/skill_data/skill.gd" id="2_y4r1p"]
+[ext_resource type="Script" uid="uid://b43wu3yraw8dv" path="res://scripts/player_components/grab_ball_area.gd" id="4_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://8h2yfbfl2to5" path="res://assets/3d_assets/scenes/body.tscn" id="6_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://b824ncaeuxk6r" path="res://assets/WhatsApp Image 2026-07-30 at 9.23.18 PM.jpeg" id="7_smehm"]
+[ext_resource type="Texture2D" uid="uid://c6s8msi6halch" path="res://icon.svg" id="8_oprun"]
+[ext_resource type="Texture2D" uid="uid://u5a0wpx5ek68" path="res://assets/white-stucco-wall_1194-6992.jpg" id="8_smehm"]
+[ext_resource type="Script" uid="uid://iv6dq0eynq63" path="res://scripts/console/console.gd" id="9_ur7pv"]
+[ext_resource type="Script" uid="uid://lhld7nck63jh" path="res://scripts/skills/movement.gd" id="9_y4r1p"]
+[ext_resource type="Script" uid="uid://cai55kvj706aj" path="res://scripts/skills/isagi/direct_shot.gd" id="11_3v2ag"]
+[ext_resource type="PackedScene" uid="uid://cjcdk8lb2gb6f" path="res://scenes/skill_hub.tscn" id="11_d2wvv"]
+[ext_resource type="Script" uid="uid://cv8uixno6rkwu" path="res://scripts/skills/isagi/naruhaya_forward.gd" id="12_jej6c"]
+[ext_resource type="Script" uid="uid://v6ox4nt63ok2" path="res://scripts/ui_stuff/ui.gd" id="12_oprun"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[sub_resource type="Theme" id="Theme_y4r1p"]
+default_font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 34
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font_size = 27
+
+[sub_resource type="Resource" id="Resource_88vyk"]
+script = ExtResource("2_y4r1p")
+skill_name = "Direct"
+key_bind = "1"
+top_text = "shot"
+script_to_trigger = ExtResource("11_3v2ag")
+metadata/_custom_type_script = "uid://dnuq7v7hmquav"
+
+[sub_resource type="Resource" id="Resource_jxbb6"]
+script = ExtResource("2_y4r1p")
+skill_name = "naruhaya forward"
+key_bind = "2"
+top_text = "dash"
+script_to_trigger = ExtResource("12_jej6c")
+metadata/_custom_type_script = "uid://dnuq7v7hmquav"
+
+[sub_resource type="Resource" id="Resource_as2as"]
+script = ExtResource("2_y4r1p")
+skill_name = "my own"
+key_bind = "3"
+metadata/_custom_type_script = "uid://dnuq7v7hmquav"
+
+[sub_resource type="Resource" id="Resource_ooadf"]
+script = ExtResource("2_y4r1p")
+skill_name = "reflex"
+key_bind = "4"
+metadata/_custom_type_script = "uid://dnuq7v7hmquav"
+
+[sub_resource type="Resource" id="Resource_g42wn"]
+script = ExtResource("2_y4r1p")
+skill_name = "MOVE"
+key_bind = "5"
+top_text = "steal"
+on_ball = false
+enemy_possesion = false
+metadata/_custom_type_script = "uid://dnuq7v7hmquav"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tuyoq"]
+radius = 1.4
+
+[node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu")]
+collision_layer = 2
+script = ExtResource("1_3vyb7")
+team = "a"
+speed = 13.5
+speed_on_ball = 8.5
+ball_holder = NodePath("ball_holder")
+model = NodePath("body")
+spring_arm_3d = NodePath("shoulder/SpringArm3D")
+grab_ball_area = NodePath("grab_ball_area")
+fps_label = NodePath("screen_effects/fps_label")
+moves = NodePath("movement")
+ui = NodePath("UI")
+console_manager = NodePath("console_manager")
+screen_effects = NodePath("screen_effects")
+pause_menu = NodePath("UI/pause_menu")
+
+[node name="body" parent="." unique_id=1888983923 instance=ExtResource("6_f1ej7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=17540328]
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="shoulder" type="Node3D" parent="." unique_id=874170208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6922631, 0.98996544, 0.44566786)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="shoulder" unique_id=1034410229]
+collision_mask = 8
+spring_length = 7.0
+
+[node name="Camera3D" type="Camera3D" parent="shoulder/SpringArm3D" unique_id=486711523 node_paths=PackedStringArray("spring_arm_3d", "shoulder", "player")]
+script = ExtResource("2_g2els")
+spring_arm_3d = NodePath("..")
+shoulder = NodePath("../..")
+player = NodePath("../../..")
+
+[node name="ball_holder" type="Node3D" parent="." unique_id=1219057852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7350058, -0.9713367)
+
+[node name="ball_header_holder" type="Node3D" parent="." unique_id=1781356870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3075111, -0.44154817)
+
+[node name="screen_effects" type="CanvasLayer" parent="." unique_id=943087902]
+visible = false
+
+[node name="mambo_flash" type="TextureRect" parent="screen_effects" unique_id=1057693532]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.0
+offset_top = -296.2
+offset_right = 2966.6548
+offset_bottom = 1656.5156
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.313, 0.313)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_smehm")
+
+[node name="color_flash" type="TextureRect" parent="screen_effects" unique_id=1427153262]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -583.0
+offset_top = -370.0
+offset_right = 583.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_smehm")
+
+[node name="fps_label" type="Label" parent="screen_effects" unique_id=1387897507]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "fps ="
+
+[node name="console_manager" type="CanvasLayer" parent="." unique_id=790983987]
+visible = false
+
+[node name="console" type="VBoxContainer" parent="console_manager" unique_id=965280903 node_paths=PackedStringArray("console_logger", "console_typer", "player", "suggestion_box", "suggestion_text", "text_handler")]
+visible = false
+offset_right = 1152.0
+offset_bottom = 499.0
+script = ExtResource("9_ur7pv")
+console_logger = NodePath("console_logger")
+console_typer = NodePath("console_typer")
+player = NodePath("../..")
+suggestion_box = NodePath("../suggestion_box")
+suggestion_text = NodePath("../suggestion_box/suggestion_text")
+text_handler = NodePath("console_logger/text_handler")
+
+[node name="console_logger" type="PanelContainer" parent="console_manager/console" unique_id=96638205]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="text_handler" type="VBoxContainer" parent="console_manager/console/console_logger" unique_id=1031018983]
+layout_mode = 2
+alignment = 2
+
+[node name="console_typer" type="LineEdit" parent="console_manager/console" unique_id=2022136702]
+layout_mode = 2
+theme = SubResource("Theme_y4r1p")
+text = "asdasdw"
+keep_editing_on_text_submit = true
+
+[node name="suggestion_box" type="PanelContainer" parent="console_manager" unique_id=819269360]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+
+[node name="suggestion_text" type="Label" parent="console_manager/suggestion_box" unique_id=914959559]
+layout_mode = 2
+offset_transform_enabled = true
+text = "this is a test"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1235689310 node_paths=PackedStringArray("score_local_team", "time", "score_other_team")]
+visible = false
+script = ExtResource("12_oprun")
+score_local_team = NodePath("Control/match_info/Hbox/score_local_team")
+time = NodePath("Control/match_info/Hbox/time")
+score_other_team = NodePath("Control/match_info/Hbox/score_other_team")
+
+[node name="Control" type="Control" parent="UI" unique_id=433578929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="match_info" type="PanelContainer" parent="UI/Control" unique_id=777763065]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Hbox" type="HBoxContainer" parent="UI/Control/match_info" unique_id=1388439020]
+layout_mode = 2
+
+[node name="score_local_team" type="Label" parent="UI/Control/match_info/Hbox" unique_id=119836851]
+layout_mode = 2
+text = "A:0"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="time" type="Label" parent="UI/Control/match_info/Hbox" unique_id=1677183866]
+layout_mode = 2
+text = "00:00"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="score_other_team" type="Label" parent="UI/Control/match_info/Hbox" unique_id=1475727755]
+layout_mode = 2
+text = "B:0"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="crosshair" type="TextureRect" parent="UI/Control" unique_id=783682371]
+modulate = Color(0, 0.8135818, 0.12672749, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.045, 0.04)
+offset_transform_scale = Vector2(-0.04, -0.04)
+texture = ExtResource("8_oprun")
+
+[node name="skill_hub" parent="UI" unique_id=1130569324 node_paths=PackedStringArray("player") instance=ExtResource("11_d2wvv")]
+player = NodePath("../..")
+skills = Array[ExtResource("2_y4r1p")]([SubResource("Resource_88vyk"), SubResource("Resource_jxbb6"), SubResource("Resource_as2as"), SubResource("Resource_ooadf"), SubResource("Resource_g42wn")])
+
+[node name="pause_menu" parent="UI" unique_id=77986993 node_paths=PackedStringArray("player") instance=ExtResource("2_f1ej7")]
+visible = false
+player = NodePath("../..")
+
+[node name="movement" type="Node" parent="." unique_id=1782003577]
+script = ExtResource("9_y4r1p")
+
+[node name="grab_ball_area" type="Area3D" parent="." unique_id=999648177 node_paths=PackedStringArray("ball_holder", "ball_header_holder", "player", "camera_3d")]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("4_tuyoq")
+kick_modes = Array[float]([0.1, 0.2])
+strength = 1.1
+shot_speed = 1.4
+kick_strengths = Array[float]([20.0, 30.0, 50.0])
+ball_holder = NodePath("../ball_holder")
+ball_header_holder = NodePath("../ball_header_holder")
+player = NodePath("..")
+camera_3d = NodePath("../shoulder/SpringArm3D/Camera3D")
+time_for_curve = 1.8
+curvature_force = 0.69
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="grab_ball_area" unique_id=1285581330]
+shape = SubResource("SphereShape3D_tuyoq")
+
+[connection signal="text_changed" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_changed"]
+[connection signal="text_submitted" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_submitted"]
+[connection signal="area_entered" from="grab_ball_area" to="grab_ball_area" method="_on_area_entered"]
+[connection signal="area_exited" from="grab_ball_area" to="grab_ball_area" method="_on_area_exited"]

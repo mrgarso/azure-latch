@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://cjcdk8lb2gb6f" path="res://scenes/skill_hub.tscn" id="11_d2wvv"]
 [ext_resource type="Script" uid="uid://cv8uixno6rkwu" path="res://scripts/skills/isagi/naruhaya_forward.gd" id="12_jej6c"]
 [ext_resource type="Script" uid="uid://v6ox4nt63ok2" path="res://scripts/ui_stuff/ui.gd" id="12_oprun"]
+[ext_resource type="PackedScene" uid="uid://jy8m632qy683" path="res://scenes/ui_stuff/cooldown_notifier.tscn" id="14_a8ls1"]
+[ext_resource type="Script" uid="uid://dq7gg7abll0eg" path="res://scripts/ui_stuff/cooldown_holder.gd" id="14_qfm1y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
 
@@ -65,9 +67,9 @@ enemy_possesion = false
 metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tuyoq"]
-radius = 1.4
+radius = 2.0140672
 
-[node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu")]
+[node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu", "cooldown_holder")]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
 team = "a"
@@ -83,6 +85,7 @@ ui = NodePath("UI")
 console_manager = NodePath("console_manager")
 screen_effects = NodePath("screen_effects")
 pause_menu = NodePath("UI/pause_menu")
+cooldown_holder = NodePath("UI/cooldown_holder")
 
 [node name="body" parent="." unique_id=1888983923 instance=ExtResource("6_f1ej7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, 0)
@@ -264,6 +267,20 @@ skills = Array[ExtResource("2_y4r1p")]([SubResource("Resource_88vyk"), SubResour
 [node name="pause_menu" parent="UI" unique_id=77986993 node_paths=PackedStringArray("player") instance=ExtResource("2_f1ej7")]
 visible = false
 player = NodePath("../..")
+
+[node name="cooldown_holder" type="VBoxContainer" parent="UI" unique_id=1204234015]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = -20.0
+offset_bottom = 324.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("14_qfm1y")
+cooldown_notifier = ExtResource("14_a8ls1")
 
 [node name="movement" type="Node" parent="." unique_id=1782003577]
 script = ExtResource("9_y4r1p")
