@@ -56,6 +56,7 @@ func _physics_process(delta: float) -> void:
 			time_for_curve * effective_curve_force ) * 0.5
 			if player.mode != "player": return
 			
+			
 			if Input.is_action_pressed("m1"):
 				
 				SB.play_anim(player, "charge_kick", true)

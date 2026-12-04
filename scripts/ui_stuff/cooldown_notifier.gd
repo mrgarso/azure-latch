@@ -21,7 +21,6 @@ var current_cooldown := 2.0:
 func _process(delta: float) -> void:
 	if player == null: return
 	if player.mode != "player": return
-	print(current_cooldown)
 	current_cooldown -= delta
 	if current_cooldown <= 0.0:
 		$AnimationPlayer.play("disappear")

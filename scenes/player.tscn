@@ -72,6 +72,7 @@ radius = 2.0140672
 [node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu", "cooldown_holder")]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
+no_cooldown = true
 team = "a"
 speed = 13.5
 speed_on_ball = 8.5
@@ -274,7 +275,7 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -182.0
+offset_left = -141.0
 offset_top = -20.0
 offset_bottom = 324.0
 grow_horizontal = 0

@@ -3,6 +3,7 @@ class_name Player
 
 @export_enum("player", "dummy") var mode := "player"
 @export_enum("cf","gk") var role := "cf"
+@export var no_cooldown := false
 @export var dummy_behaviours :Array[DummyBehaviours]= []
 ##this is the time the player has to take for it to change from grounded mode to air mode
 @export var air_time := 0.25

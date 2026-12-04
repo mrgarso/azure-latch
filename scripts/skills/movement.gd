@@ -84,7 +84,7 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 			_:
 				pass
 	if dir == 0 and player.ball == null:
-		if "tackle" in player.cooldown_holder.cooldowns:
+		if "tackle" in player.cooldown_holder.cooldowns and !player.no_cooldown:
 			return
 		player.using_move = true
 		SB.play_anim(player, "tackle", true, 0.1, 0.8)
@@ -120,13 +120,13 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 		player.using_move = false
 		player.cooldown_holder.add_cooldown("tackle", 2.0)
 		return
-	if "side_dash" in player.cooldown_holder.cooldowns:
+	if "side_dash" in player.cooldown_holder.cooldowns and !player.no_cooldown:
 		return
 	SB.velocity(get_parent(), true, Vector3(dir * 7.5,0,0), 0.1, 0.8, 40.0, true)
 	player.cooldown_holder.add_cooldown("side_dash", 2.0)
 
 func dribble(dribble_time := 1.0) -> void:
-	if "dribble" in player.cooldown_holder.cooldowns or player.dribbling:
+	if ("dribble" in player.cooldown_holder.cooldowns or player.dribbling) and !player.no_cooldown:
 		return
 	if player.ball == null: return
 	SB.play_anim(player, "dribble", true, 0.1, 1.1)
