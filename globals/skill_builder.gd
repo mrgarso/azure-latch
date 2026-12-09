@@ -60,10 +60,13 @@ func clear_velocities(target : Player) -> void:
 	target.current_gravity = target.gravity
 
 func play_anim(target : Player, anim_name : String, override := false, blend := -1.0, speed := 1.0) -> void:
-	var model := target.model
-	if override or !model.animation_player.is_animation_active() or model.animation_player.current_animation == anim_name:
-		model.animation_player.stop()
-		model.animation_player.play(anim_name, blend, speed)
+	var ap := target.model.animation_player
+	var custom_playing := ap.is_playing() and ap.current_animation not in target.DEFAULT_ANIMS
+	
+	if override or !custom_playing or ap.current_animation == anim_name:
+		if ap.current_animation == anim_name:
+			ap.stop()
+		ap.play(anim_name, blend, speed)
 
 func tackle(target : Player, tack := true, reset_pos := false, side := "none") -> void:
 	if target.ball == null: await target.tackle(reset_pos, tack, side)
@@ -189,6 +192,7 @@ y_aimable := false, y_min := 0.0, y_max := 0.0) -> void:
 	var aim_dir := (target.transform.basis * direction).normalized()
 	if y_aimable: aim_dir.y += y_aim_dir
 	var final_direction := -aim_dir * force
+	curvature_dir = target.transform.basis.orthonormalized() * curvature_dir
 	var traj_ball_traj := PackedVector3Array()
 	subject.velocity = Vector3.ZERO
 	if show_traj:
@@ -256,6 +260,11 @@ func delete(target: Node3D, seconds := 0.5) -> void:
 	await get_tree().create_timer(seconds).timeout
 	target.queue_free()
 
+func spawn_plane_particles(target : Node3D, type := 0.0, duration := 1.0):
+	var particles := GPUParticles3D.new()
+	target.add_child(particles)
+	await delete(particles, duration)
+
 enum HitboxTargets {
 	MAP = 1,
 	PLAYERS = 2,
@@ -265,7 +274,7 @@ enum HitboxTargets {
 func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 		duration := 1.0, target := HitboxTargets.BALL, include_ball_holder := false,
 		include_not_ball_holder := true, include_teammates := false,
-		include_enemies := true) -> Dictionary:
+		include_enemies := true, steal := false) -> Dictionary:
 	var shape := BoxShape3D.new()
 	shape.size = size
 	var area := Area3D.new()
@@ -304,9 +313,14 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 			var other: Node = result.collider.get_parent()
 			if other == parent:
 				continue
-			if other is Ball or (other is Player and _is_valid_target(other, parent,
-					include_ball_holder, include_not_ball_holder,
-					include_teammates, include_enemies)):
+			if other is Ball or (other is Player and _is_valid_target(other, parent, include_ball_holder, include_not_ball_holder, include_teammates, include_enemies)):
+				if other is Ball and other.current_owner != null:
+					if !steal or other.current_owner == parent:
+						continue
+					other.current_owner.tackled(parent)
+					if parent.ball != other:
+						area.queue_free()
+						return _no_hit()
 				hit = other
 				break
 		if hit:

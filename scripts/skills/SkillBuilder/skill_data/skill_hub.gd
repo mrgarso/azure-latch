@@ -60,7 +60,7 @@ func _ready() -> void:
 	reload(true)
 
 func _process(delta: float) -> void:
-	if !Engine.is_editor_hint() and player.mode == "player" and player.can_move:
+	if !Engine.is_editor_hint() and player.is_playable() and player.can_move:
 		check_input()
 
 func check_input() -> void:

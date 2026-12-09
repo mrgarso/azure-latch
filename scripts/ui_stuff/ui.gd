@@ -8,6 +8,9 @@ var local_team := ""
 var other_team := ""
 
 func update_labels_time(secs := 0) -> void:
+	if !get_parent().is_playable:
+		visible = false
+		return
 	@warning_ignore("integer_division")
 	var minutes := secs / 60
 	var seconds := secs % 60

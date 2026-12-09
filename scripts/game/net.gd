@@ -10,6 +10,7 @@ class_name Net
 @export var gk_threshold := Vector3(gk_dive_area,100,gk_dive_area)
 @export var react_time := 0.25
 @export var distance_react_scale := 0.0045
+@export var gk_vulnerable_to_dribble := false
 var ball_to_follow : Ball = null
 var gk_in_area := true
 var point_selected := 0
@@ -76,14 +77,14 @@ func gk_dive_from_traj(traj:PackedVector3Array) -> void:
 		average_coords += i
 	average_coords /= traj.size()
 	gk_bot.look_at(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 300))
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 300), gk_vulnerable_to_dribble)
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
 func gk_dive(dir:Vector3) -> void:
 	saving = true
 	gk_bot.look_at(Vector3(dir.x, gk_bot.global_position.y, dir.z))
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 900))
+	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 900), gk_vulnerable_to_dribble)
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 

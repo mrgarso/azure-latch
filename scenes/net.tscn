@@ -14,6 +14,7 @@ size = Vector3(15.095703, 4.9987793, 3.3409424)
 [node name="net" unique_id=1124086004 node_paths=PackedStringArray("gk_bot") instance=ExtResource("1_es2g2")]
 script = ExtResource("2_i41qj")
 gk_bot = NodePath("gk_bot")
+gk_vulnerable_to_dribble = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=1001098771]
 
@@ -39,8 +40,22 @@ role = "gk"
 team = "b"
 gravity = 70.0
 
+[node name="mambo_flash" parent="gk_bot/screen_effects" parent_id_path=PackedInt32Array(1029011470, 943087902) index="0" unique_id=1057693532]
+offset_left = -1757.8274
+offset_top = -976.3578
+offset_right = 1757.8274
+offset_bottom = 976.3578
+
+[node name="match_info" parent="gk_bot/UI/Control" parent_id_path=PackedInt32Array(1029011470, 433578929) index="0" unique_id=777763065]
+offset_left = -79.5
+offset_right = 79.5
+
 [node name="skill_hub" parent="gk_bot/UI" parent_id_path=PackedInt32Array(1029011470, 1235689310) index="1" unique_id=1130569324]
 skills = Array[ExtResource("4_88u14")]([])
+
+[node name="cooldown_holder" parent="gk_bot/UI" parent_id_path=PackedInt32Array(1029011470, 1235689310) index="3" unique_id=1204234015]
+offset_top = -172.0
+offset_bottom = 172.0
 
 [connection signal="area_entered" from="goal_area" to="." method="_on_goal_area_area_entered"]
 

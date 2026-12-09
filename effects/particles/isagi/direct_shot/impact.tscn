@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cvnc0m8na5uut"]
+
+[sub_resource type="Curve" id="Curve_vwwxw"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3gngh"]
+curve = SubResource("Curve_vwwxw")
+
+[sub_resource type="Curve" id="Curve_6wftj"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0.03691276, 0.23076928), 0.0, 5.9391627, 0, 0, Vector2(0.8892618, 3), -2.0127578, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fcnqv"]
+curve = SubResource("Curve_6wftj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g4v7s"]
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -15.070002
+linear_accel_max = -15.070002
+linear_accel_curve = SubResource("CurveTexture_3gngh")
+scale_curve = SubResource("CurveTexture_fcnqv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7numd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.42352942)
+
+[sub_resource type="TorusMesh" id="TorusMesh_57qmd"]
+material = SubResource("StandardMaterial3D_7numd")
+inner_radius = 0.4
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=1409442580]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1.0000001, 0, -1.0000001, -4.3711392e-08, 0, 0, 0)
+amount = 1
+explosiveness = 0.54
+randomness = 0.56
+process_material = SubResource("ParticleProcessMaterial_g4v7s")
+draw_pass_1 = SubResource("TorusMesh_57qmd")

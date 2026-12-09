@@ -15,6 +15,7 @@ class_name Player
 @export var frict := 10.0
 @export var jump_speed := 35.0
 @export var gravity := 40.0
+@export var header_reset_time := 1.25
 @export var ball_holder: Node3D
 @export var model: Model
 @export var spring_arm_3d: SpringArm3D
@@ -60,7 +61,6 @@ var shooting := false:
 var iframes := false
 var true_iframes := false
 var dribbling := false
-var dribbled := false
 var direction := Vector2.ZERO
 var forw := Vector3.ZERO
 var sides := Vector3.ZERO
@@ -68,8 +68,25 @@ var up := Vector3.ZERO
 var movement := Vector3.ZERO
 var impulses: Array[Impulse] = []
 var anim_to_velocity_scaler := 0.05
+var header_count := 0:
+	set(val):
+		if val != 0:
+			current_header_reset_time = header_reset_time
+		header_count = val
+	get():
+		if current_header_reset_time <= 0.0:
+			header_count = 0
+		return header_count
+var current_header_reset_time := 0.0:
+	set(val):
+		if val <= 0:
+			header_count = 0
+		current_header_reset_time = val
+var bruno_on_the_field := false
 var on_pause_menu := false
 var on_console := false
+
+const DEFAULT_ANIMS := ["Run", "reset"]
 
 func _ready() -> void:
 	current_gravity = gravity
@@ -80,8 +97,10 @@ func _physics_process(delta: float) -> void:
 		dummy_behaving = true
 		for i in dummy_behaviours:
 			i.run(self)
-	elif mode == "player":
+	elif is_playable():
 		setup_visibility(true)
+	
+	current_header_reset_time -= delta
 	
 	fps_label.text = "fps = " + str(Engine.get_frames_per_second())
 	forw = transform.basis.z
@@ -99,7 +118,7 @@ func _physics_process(delta: float) -> void:
 	if stun_time <= 0.0: handle_input(impulse_sum, override_impulse_sum)
 	direction += (Vector2(override_impulse_sum.x, override_impulse_sum.z))
 	
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and mode == "player":
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and is_playable():
 		model.rotation.y = -PI
 	elif stun_time <= 0.0:
 		var flat_vel := Vector3(velocity.x, 0.0, velocity.z)
@@ -108,18 +127,20 @@ func _physics_process(delta: float) -> void:
 			model.rotation.y = lerp_angle(model.rotation.y, target_angle, 10.0 * delta)
 	
 	movement = ((direction.x * sides) + (direction.y * forw)) * current_speed
-	var current: String = model.animation_player.current_animation
 	
 	if direction:
 		velocity.x = lerp(velocity.x, movement.x, delta * accel)
 		velocity.z = lerp(velocity.z, movement.z, delta * accel)
-		if current == "reset" or current == "":
-			SB.play_anim(self, "Run", true)
 	else:
 		velocity.x = lerp(velocity.x, 0.0, delta * frict)
 		velocity.z = lerp(velocity.z, 0.0, delta * frict)
-		if current == "Run" or current == "":
-			SB.play_anim(self, "reset", true)
+	var ap := model.animation_player
+	var custom_playing := ( (ap.is_playing()) and (ap.current_animation not in DEFAULT_ANIMS) )
+	if !custom_playing:
+		if direction:
+			ap.play("Run", 0.1, velocity.length() * anim_to_velocity_scaler)
+		else:
+			ap.play("reset", 0.1)
 	
 	if impulse_sum.y:
 		velocity.y = lerp(velocity.y, impulse_sum.y * current_speed, delta * accel)
@@ -140,10 +161,13 @@ func _physics_process(delta: float) -> void:
 	if stun_time > 0.0: stun_time -= delta
 	move_and_slide()
 
+func is_playable() -> bool:
+	return mode == "player" and is_multiplayer_authority()
+
 func handle_input(impulse_sum: Vector3, override_impulse_sum: Vector3) -> void:
 	if using_move:
 		direction = Vector2(impulse_sum.x, impulse_sum.z)
-	elif can_move and stun_time <= 0.0 and mode == "player":
+	elif can_move and stun_time <= 0.0 and is_playable():
 		direction = Input.get_vector("a", "d", "w", "s")
 		if is_on_floor() and Input.is_action_pressed("space"):
 			jump()
@@ -152,7 +176,7 @@ func jump() -> void:
 	velocity.y = jump_speed
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if mode == "player":
+	if is_playable():
 		pause()
 	if true in [on_pause_menu, on_console]:
 		can_move = false
@@ -162,11 +186,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func tackle(reset_pos := false, tack := false, side := "none") -> void:
 	await moves.tackle_and_dash(reset_pos, tack, side)
 
-func tackled(perpetrator : Player = null, ragdoll := 80.0) -> void:
-	if dribbling:
+func dribbled() -> void:
+	SB.play_anim(self, "ragdolled", true)
+	stun_time += 3.0
+
+func tackled(perpetrator : Player = null, ragdoll := 80.0, bypass := false) -> void:
+	if dribbling and !bypass:
 		if perpetrator: 
 			var away := perpetrator.global_position.direction_to(global_position)
 			var push := global_transform.basis * away
+			perpetrator.dribbled()
 			SB.velocity(self, true, push * 0.025, 0.5, 0.92, 40.0, true) 
 			
 		SB.play_audio("res://audio/sandevistan1.wav", 120.0, self)

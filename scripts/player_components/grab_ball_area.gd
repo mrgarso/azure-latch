@@ -84,6 +84,7 @@ func _input(_event: InputEvent) -> void:
 	if player.mode != "player": return
 	if !ball and !player.using_move and can_grab:
 		if Input.is_action_pressed("m1") and Input.is_action_pressed("m2") and !volleying:
+			var player_momentum := (player.forw * player.velocity).length()
 			can_grab = false
 			volleying = true
 			#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
@@ -92,23 +93,27 @@ func _input(_event: InputEvent) -> void:
 			SB.velocity(player, true, Vector3(0,3.2,0), 0.25, 0.9, 1, true, true)
 			await SB.wait(0.48)
 			can_grab = true
-			var x := await SB.hitbox(player, Vector3.ONE * 6, Vector3(0,2.5,0), 0.1, \
+			var x := await SB.hitbox(player, Vector3.ONE * (4 + player_momentum * 0.12), Vector3(0,2,0), 0.1, \
 			SB.HitboxTargets.BALL)
 			#SB.fov_change(player, 90, 75, 0.5)
 			if x.collided != null:
 				SB.afterimage(player, 1, 0.1, 1.0, Color(1,1,0,0.5))
 				SB.play_audio("res://audio/power_kick.wav", 80, self)
 				SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
-				for i in 2:
-					await get_tree().physics_frame
-					SB.kick(player, Vector3(0, -0.05, 1), 75, true, 1.25)
+				SB.kick(player, Vector3(0, -0.05, 1), 75, true, 1.25)
 			await SB.wait(0.33)
 			volleying = false
 
 func header(target : Ball) -> void:
+	player.header_count += 1
 	target.global_position = ball_header_holder.global_position
-	SB.kick(player, Vector3(0,-0.5,1), 30.0, true, shot_speed, \
-	false, Vector3(), 0.0, 0.0)
+	if player.header_count >= 4:
+		SB.kick(player, Vector3(0,-0.15,1), 75.0, true, shot_speed, \
+		false, Vector3(), 0.0, 0.0)
+	else:
+		SB.kick(player, Vector3(0,-0.5 - ((player.forw * player.velocity).length() * 0.005),1), 30.0, true, shot_speed, \
+		false, Vector3(), 0.0, 0.0)
+	
 
 func _on_area_entered(area: Node3D) -> void:
 	var target :Node3D= area.get_parent()

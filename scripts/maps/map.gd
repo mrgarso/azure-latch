@@ -12,6 +12,7 @@ var players : Array[Player]
 var goal_scored := false
 var positions := []
 
+
 func _physics_process(delta: float) -> void:
 	current_match_seconds -= delta
 	for i in players:
@@ -31,6 +32,7 @@ func _ready() -> void:
 		add_player("")
 
 @warning_ignore("unused_parameter")
+@rpc("authority", "call_local", "reliable")
 func goal(goaler : Player, amount : int, reset := false, \
 reset_time := 1.0) -> void:
 	#print(goaler, " MADE %s GOALLLLL, " %[amount])
@@ -44,6 +46,7 @@ func _process(delta: float) -> void:
 	pass
 
 @warning_ignore("unused_parameter")
+@rpc("authority", "call_local", "reliable")
 func add_player(id :String, pos := Vector3(), rot := Vector3()) -> void:
 	var player_inst :Player= PLAYER_REF.instantiate()
 	add_child(player_inst)
