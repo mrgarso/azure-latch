@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cv76pbmumcd78"]
 
 [ext_resource type="Script" uid="uid://cyafica8116me" path="res://scripts/game/main_menu.gd" id="1_l6cm7"]
-[ext_resource type="Texture2D" uid="uid://c6s8msi6halch" path="res://icon.svg" id="2_ekxnf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 151
@@ -20,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
-name_id = NodePath("name_id")
+name_id = NodePath("")
 Port = NodePath("VContainer/Control/HBoxContainer/port")
 Ip = NodePath("VContainer/Control/HBoxContainer/ip")
 play = NodePath("VContainer/Buttons/VButtonsContainer/play")
@@ -61,16 +60,18 @@ grow_vertical = 2
 alignment = 1
 
 [node name="port" type="LineEdit" parent="VContainer/Control/HBoxContainer" unique_id=882370149]
+visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 placeholder_text = "port"
 
 [node name="Control" type="Control" parent="VContainer/Control/HBoxContainer" unique_id=1063099132]
+visible = false
 custom_minimum_size = Vector2(164, 0)
 layout_mode = 2
 
 [node name="ip" type="LineEdit" parent="VContainer/Control/HBoxContainer" unique_id=1347681242]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 placeholder_text = "ip"
 
@@ -82,22 +83,25 @@ size_flags_horizontal = 4
 layout_mode = 2
 
 [node name="play" type="Button" parent="VContainer/Buttons/VButtonsContainer" unique_id=1942670036]
-custom_minimum_size = Vector2(200, 100)
+custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = SubResource("Theme_g4v7s")
 text = "PLAY"
 
 [node name="options" type="Button" parent="VContainer/Buttons/VButtonsContainer" unique_id=1491367146]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_g4v7s")
 text = "OPTIONS"
 
 [node name="quit" type="Button" parent="VContainer/Buttons/VButtonsContainer" unique_id=79226321]
+custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 theme = SubResource("Theme_g4v7s")
 text = "QUIT"
 
 [node name="Label" type="Label" parent="." unique_id=1684599517]
+visible = false
 layout_mode = 0
 offset_left = 734.0
 offset_top = 306.0
@@ -108,32 +112,6 @@ text = "IF ur port and ip settings dont match with
 someones online game, u will create one
 online game with those settings"
 label_settings = SubResource("LabelSettings_yf5fn")
-
-[node name="playerIcon" type="TextureRect" parent="." unique_id=1010570716]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -128.0
-offset_right = 128.0
-grow_vertical = 0
-texture = ExtResource("2_ekxnf")
-
-[node name="name_id" type="LineEdit" parent="." unique_id=444786632]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -68.0
-offset_top = -31.0
-offset_right = 0.5
-grow_horizontal = 0
-grow_vertical = 0
-text = "mr_graso"
-placeholder_text = "player_id"
 
 [connection signal="pressed" from="VContainer/Buttons/VButtonsContainer/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VContainer/Buttons/VButtonsContainer/options" to="." method="_on_options_pressed"]

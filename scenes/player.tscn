@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cjcdk8lb2gb6f" path="res://scenes/skill_hub.tscn" id="11_d2wvv"]
 [ext_resource type="Script" uid="uid://cv8uixno6rkwu" path="res://scripts/skills/isagi/naruhaya_forward.gd" id="12_jej6c"]
 [ext_resource type="Script" uid="uid://v6ox4nt63ok2" path="res://scripts/ui_stuff/ui.gd" id="12_oprun"]
+[ext_resource type="Script" uid="uid://bo4redc340gr2" path="res://scripts/skills/nagi/control.gd" id="13_fulsm"]
 [ext_resource type="PackedScene" uid="uid://jy8m632qy683" path="res://scenes/ui_stuff/cooldown_notifier.tscn" id="14_a8ls1"]
 [ext_resource type="Script" uid="uid://dq7gg7abll0eg" path="res://scripts/ui_stuff/cooldown_holder.gd" id="14_qfm1y"]
 
@@ -49,6 +50,7 @@ metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 script = ExtResource("2_y4r1p")
 skill_name = "my own"
 key_bind = "3"
+script_to_trigger = ExtResource("13_fulsm")
 metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 
 [sub_resource type="Resource" id="Resource_ooadf"]
@@ -68,6 +70,17 @@ metadata/_custom_type_script = "uid://dnuq7v7hmquav"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tuyoq"]
 radius = 2.0140672
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fulsm"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("body/rig/Skeleton3D:animate_physical_bones")
+properties/2/spawn = true
+properties/2/replication_mode = 2
 
 [node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu", "cooldown_holder")]
 collision_layer = 2
@@ -303,7 +316,12 @@ curvature_force = 0.69
 [node name="CollisionShape3D" type="CollisionShape3D" parent="grab_ball_area" unique_id=1285581330]
 shape = SubResource("SphereShape3D_tuyoq")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=565708482]
+replication_config = SubResource("SceneReplicationConfig_fulsm")
+
 [connection signal="text_changed" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_changed"]
 [connection signal="text_submitted" from="console_manager/console/console_typer" to="console_manager/console" method="_on_console_typer_text_submitted"]
 [connection signal="area_entered" from="grab_ball_area" to="grab_ball_area" method="_on_area_entered"]
 [connection signal="area_exited" from="grab_ball_area" to="grab_ball_area" method="_on_area_exited"]
+
+[editable path="body"]

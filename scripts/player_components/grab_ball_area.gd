@@ -59,7 +59,8 @@ func _physics_process(delta: float) -> void:
 			
 			if Input.is_action_pressed("m1"):
 				
-				SB.play_anim(player, "charge_kick", true)
+				if hold_time <= delta: SB.play_anim(player, "charge_kick", true, 0.3)
+				else: SB.play_anim(player, "charge_kick", true, 0.3)
 				player.shooting = true
 				if hold_time < 1:
 					hold_time += delta
@@ -84,27 +85,31 @@ func _input(_event: InputEvent) -> void:
 	if player.mode != "player": return
 	if !ball and !player.using_move and can_grab:
 		if Input.is_action_pressed("m1") and Input.is_action_pressed("m2") and !volleying:
-			var player_momentum := (player.forw * player.velocity).length()
-			can_grab = false
-			volleying = true
-			#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
-			SB.play_anim(player, "volley", true, 0.1, 0.92)
-			await SB.wait(0.1)
-			SB.velocity(player, true, Vector3(0,3.2,0), 0.25, 0.9, 1, true, true)
-			await SB.wait(0.48)
-			can_grab = true
-			var x := await SB.hitbox(player, Vector3.ONE * (4 + player_momentum * 0.12), Vector3(0,2,0), 0.1, \
-			SB.HitboxTargets.BALL)
-			#SB.fov_change(player, 90, 75, 0.5)
-			if x.collided != null:
-				SB.afterimage(player, 1, 0.1, 1.0, Color(1,1,0,0.5))
-				SB.play_audio("res://audio/power_kick.wav", 80, self)
-				SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
-				SB.kick(player, Vector3(0, -0.05, 1), 75, true, 1.25)
-			await SB.wait(0.33)
-			volleying = false
+			volley()
+
+func volley() -> void:
+	var player_momentum := (player.forw * player.velocity).length()
+	can_grab = false
+	volleying = true
+	#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
+	SB.play_anim(player, "volley", true, 0.1, 0.92 * (1 + (player_momentum * 0.01)))
+	await SB.wait(0.1 * (1 - (player_momentum * 0.0075)))
+	SB.velocity(player, true, Vector3(0,3.2,0), 0.25 * (1 - (player_momentum * 0.0075)), 0.9, 1, true, true)
+	await SB.wait(0.48 * (1 - (player_momentum * 0.0075)))
+	can_grab = true
+	var x := await SB.hitbox(player, Vector3.ONE * (4 + player_momentum * 0.12), Vector3(0,2,0), 0.1, \
+	SB.HitboxTargets.BALL)
+	#SB.fov_change(player, 90, 75, 0.5)
+	if x.collided != null:
+		SB.afterimage(player, 1, 0.1, 1.0, Color(1,1,0,0.5))
+		SB.play_audio("res://audio/power_kick.wav", 80, self)
+		SB.screen_flash(player, Color(0.8,0.8,0.8,0.5), 0.5)
+		SB.kick(player, Vector3(0, -0.05, 1), 75, true, 1.25)
+	await SB.wait(0.33 * (1 - (player_momentum * 0.0075)))
+	volleying = false
 
 func header(target : Ball) -> void:
+	SB.play_audio("res://audio/ball_kick_single.wav", 50, self)
 	player.header_count += 1
 	target.global_position = ball_header_holder.global_position
 	if player.header_count >= 4:

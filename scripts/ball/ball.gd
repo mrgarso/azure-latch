@@ -16,17 +16,8 @@ class_name Ball
 @export var grab_cooldown := 0.2
 @export var physics_steps := 6
 @export var resting_threshold := 7.0
-
-var last_bounce := 0.0
-var resting := true
-var is_on_ground := true
-var current_ground_time := 0.0
-var current_grab_cooldown := 0.0
-var can_grab: bool:
-	get:
-		return current_grab_cooldown <= 0.0
-var curve_velocity := Vector3.ZERO
-var current_owner : Player = null:
+@export var trail_3d: Trail3D
+@export var current_owner : Player = null:
 	set(value):
 		current_owner = value
 		if value != null:
@@ -37,6 +28,16 @@ var current_owner : Player = null:
 				can_goal = true
 		else:
 			marker.modulate = Color(1,1,1,1)
+
+var last_bounce := 0.0
+var resting := true
+var is_on_ground := true
+var current_ground_time := 0.0
+var current_grab_cooldown := 0.0
+var can_grab: bool:
+	get:
+		return current_grab_cooldown <= 0.0
+var curve_velocity := Vector3.ZERO
 var last_owner : Player = null
 var can_goal := true
 
@@ -133,7 +134,7 @@ fast_rays := false) -> Dictionary:
 						if last_bounce >= 0.1:
 							var collider :Node3D= result.collider.get_parent()
 							if collider is Net:
-								SB.play_audio("res://audio/metalpipe.wav", velocity.length() + 20, collider)
+								SB.play_audio("res://audio/metalpipe.wav", velocity.length() + 50, collider)
 							SB.play_audio("res://audio/ball_kick_single.wav", velocity.length() + 20, self)
 						last_bounce = 0.0
 				else:
@@ -163,6 +164,8 @@ func _physics_process(delta: float) -> void:
 	if current_grab_cooldown <= 0.0: set_grab(current_owner == null)
 	if current_owner:
 		trajectory_mesh.global_position = global_position
+		trail_3d.lifetime = 0
+		trail_3d.get_child(0).lifetime = trail_3d.lifetime
 	else:
 		if global_position.y < -20:
 			global_position.y += 30
@@ -173,6 +176,8 @@ func _physics_process(delta: float) -> void:
 		velocity = result.velocity
 		curve_elapsed = result.curve_time
 		curvature = result.curvature
+		trail_3d.lifetime = (velocity.length() * 0.005)
+		trail_3d.get_child(0).lifetime = trail_3d.lifetime
 		if !resting:
 			is_on_ground = false
 		else:

@@ -3,8 +3,6 @@ extends Node
 
 signal relay_failed
 
-var myself: Player = null
-var name_id := ""
 var players := {}
 
 const RELAY := "us-east.nodetunnel.io:8080"
@@ -12,9 +10,27 @@ const APP_ID := "m7gaibzw7as2o4g"
 
 var peer: NodeTunnelPeer
 var room_id := ""
+var ping_ms := 0
 
 func _ready() -> void:
+	var t := Timer.new()
+	t.wait_time = 1.0
+	t.timeout.connect(_send_ping)
+	add_child(t)
+	t.start()
 	multiplayer.peer_connected.connect(_on_peer_connected)
+
+func _send_ping() -> void:
+	if not multiplayer.is_server() and multiplayer.get_peers().has(1):
+		_ping.rpc_id(1, Time.get_ticks_msec())
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _ping(sent: int) -> void:
+	_pong.rpc_id(multiplayer.get_remote_sender_id(), sent)
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _pong(sent: int) -> void:
+	ping_ms = Time.get_ticks_msec() - sent
 
 func _connect_relay() -> void:
 	peer = NodeTunnelPeer.new()
@@ -41,6 +57,8 @@ func load_map(path: String) -> void:
 
 func join(code: String) -> void:
 	await _connect_relay()
+	if current_map != "":
+		get_tree().change_scene_to_file(current_map)
 	peer.join_room(code)
 
 func _on_peer_connected(id: int) -> void:

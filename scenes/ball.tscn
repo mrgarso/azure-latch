@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cg0peowv1xwu4" path="res://scripts/ball/ball.gd" id="1_7s4qf"]
 [ext_resource type="Texture2D" uid="uid://bv4enu486jfl1" path="res://assets/misc/png files/ball_marker.png" id="2_cxlvu"]
+[ext_resource type="Shader" uid="uid://b864kwlk6i8r4" path="res://shaders/ball_trail.gdshader" id="4_4dx81"]
+[ext_resource type="Texture2D" uid="uid://f48va43o23m7" path="res://assets/who is this.jpeg" id="4_eew57"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
 radius = 0.25
@@ -11,13 +13,28 @@ height = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_g4v7s"]
 
-[node name="ball" type="Node3D" unique_id=251572601 node_paths=PackedStringArray("marker", "mesh", "detection", "trajectory_mesh")]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_cxlvu"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("trajectory_mesh:skeleton")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4dx81"]
+render_priority = 0
+shader = ExtResource("4_4dx81")
+shader_parameter/trail_texture = ExtResource("4_eew57")
+
+[node name="ball" type="Node3D" unique_id=251572601 node_paths=PackedStringArray("marker", "mesh", "detection", "trajectory_mesh", "trail_3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2710432, 0, 0)
 script = ExtResource("1_7s4qf")
 marker = NodePath("marker")
 air_friction = 0.3
 mesh = NodePath("mesh")
 detection = NodePath("detection")
 trajectory_mesh = NodePath("trajectory_mesh")
+trail_3d = NodePath("Trail3D")
 
 [node name="mesh" type="MeshInstance3D" parent="." unique_id=1648895654]
 mesh = SubResource("SphereMesh_g4v7s")
@@ -33,8 +50,23 @@ shape = SubResource("SphereShape3D_g4v7s")
 mesh = SubResource("ArrayMesh_g4v7s")
 
 [node name="marker" type="Sprite3D" parent="." unique_id=905457605]
+visible = false
 pixel_size = 0.03
 billboard = 1
 no_depth_test = true
 texture_filter = 0
 texture = ExtResource("2_cxlvu")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=941838646]
+replication_config = SubResource("SceneReplicationConfig_cxlvu")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1084759284]
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+lifetime = 2.0
+material_mode = 2
+material = SubResource("ShaderMaterial_4dx81")
+
+[node name="Trail3D" type="Trail3D" parent="Trail3D" unique_id=551632880]
+custom_aabb = AABB(-0.6, -0.6, -0.6, 1.2, 1.2, 1.2)
+width = 0.6
+color = Color(0, 0, 0, 1)

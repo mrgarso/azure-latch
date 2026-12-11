@@ -22,7 +22,6 @@ func _process(delta: float) -> void:
 
 
 func _on_play_pressed() -> void:
-	Online.name_id = name_id.text
 	play.disabled = true
 	if Ip.text.is_empty():
 		await Online.host()

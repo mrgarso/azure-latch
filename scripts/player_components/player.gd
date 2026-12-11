@@ -102,7 +102,7 @@ func _physics_process(delta: float) -> void:
 	
 	current_header_reset_time -= delta
 	
-	fps_label.text = "fps = " + str(Engine.get_frames_per_second())
+	fps_label.text = "fps = " + str(Online.ping_ms)
 	forw = transform.basis.z
 	sides = transform.basis.x
 	up = transform.basis.y

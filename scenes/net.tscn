@@ -22,7 +22,7 @@ gk_vulnerable_to_dribble = true
 transform = Transform3D(1.3729703, 0, 0, 0, 1.3201642, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_88u14")
 
-[node name="Cylinder_002" parent="." index="1" unique_id=375326807]
+[node name="Cylinder_002" parent="." index="1" unique_id=1919205887]
 transform = Transform3D(1.3729703, 0, 0, 0, 1.3201642, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="goal_area" type="Area3D" parent="." index="2" unique_id=580197252]
@@ -60,3 +60,4 @@ offset_bottom = 172.0
 [connection signal="area_entered" from="goal_area" to="." method="_on_goal_area_area_entered"]
 
 [editable path="gk_bot"]
+[editable path="gk_bot/body"]
