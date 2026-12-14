@@ -82,7 +82,7 @@ properties/2/path = NodePath("body/rig/Skeleton3D:animate_physical_bones")
 properties/2/spawn = true
 properties/2/replication_mode = 2
 
-[node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu", "cooldown_holder")]
+[node name="player" type="CharacterBody3D" unique_id=1029011470 node_paths=PackedStringArray("ball_holder", "model", "spring_arm_3d", "grab_ball_area", "fps_label", "moves", "ui", "console_manager", "screen_effects", "pause_menu", "cooldown_holder", "camera_3d")]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
 team = "a"
@@ -99,6 +99,7 @@ console_manager = NodePath("console_manager")
 screen_effects = NodePath("screen_effects")
 pause_menu = NodePath("UI/pause_menu")
 cooldown_holder = NodePath("UI/cooldown_holder")
+camera_3d = NodePath("shoulder/Spring_current/Camera3D")
 
 [node name="body" parent="." unique_id=1888983923 instance=ExtResource("6_f1ej7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, 0)
@@ -340,7 +341,7 @@ collision_mask = 4
 script = ExtResource("4_tuyoq")
 kick_modes = Array[float]([0.1, 0.2])
 strength = 1.1
-shot_speed = 1.4
+shot_speed = 1.155
 kick_strengths = Array[float]([20.0, 30.0, 50.0])
 ball_holder = NodePath("../ball_holder")
 ball_header_holder = NodePath("../ball_header_holder")

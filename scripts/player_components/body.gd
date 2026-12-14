@@ -13,8 +13,10 @@ var cutscene := false:
 
 func set_modulate(mod : Color, transparent := true) -> void:
 	for i in 2:
-		var mat := body.mesh.surface_get_material(i)
-		mat.albedo_color = mod
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if transparent \
-		else BaseMaterial3D.TRANSPARENCY_DISABLED
-		body.mesh.surface_set_material(i, mat)
+		pass
+		#var mat :StandardMaterial3D= body.mesh.surface_get_material(i)
+		#print(mat.transparency)
+		#mat.albedo_color = mod
+		#mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR if transparent \
+		#else BaseMaterial3D.TRANSPARENCY_DISABLED
+		#body.mesh.surface_set_material(i, mat)

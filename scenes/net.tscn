@@ -38,7 +38,8 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0
 mode = "dummy"
 role = "gk"
 team = "b"
-gravity = 70.0
+jump_speed = 12.5
+gravity = 470.0
 
 [node name="mambo_flash" parent="gk_bot/screen_effects" parent_id_path=PackedInt32Array(1029011470, 943087902) index="0" unique_id=1057693532]
 offset_left = -1757.8274

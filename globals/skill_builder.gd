@@ -85,8 +85,16 @@ func is_looking_at(from: Node3D, target: Node3D, tolerance_deg := 5.0) -> bool:
 	var to_target := target.global_position - from.global_position
 	return forward.angle_to(to_target) <= deg_to_rad(tolerance_deg)
 
-func wait(secs := 1.0, scale := 1.0) -> void:
-	await get_tree().create_timer(secs / scale).timeout
+func wait(secs := 1.0, scale := 1.0, hooked_to : Player = null) -> void:
+	var elapsed := 0.0
+	if hooked_to:
+		while elapsed < secs:
+			await get_tree().physics_frame
+			elapsed += get_physics_process_delta_time() * scale * hooked_to.own_time_scale
+	else:
+		while elapsed < secs:
+			await get_tree().physics_frame
+			elapsed += get_physics_process_delta_time() * scale
 
 func afterimage(target: Player, quantity := 5, in_between := 0.1,
 		duration := 1.0, custom_color := Color(1, 1, 1, 1), offset := Vector3.ZERO) -> void:
@@ -149,19 +157,19 @@ func apply_interp(kind: Interp, t: float) -> float:
 	return t
 
 func fov_change(target: Player, from := 75.0, to := 75.0, duration := 1.0, kind := Interp.LINEAR) -> void:
-	var camera: Camera3D = target.get_node("shoulder/SpringArm3D/Camera3D")
-	if camera == null: return
-	if camera.has_meta("fov_tween"):
-		var old: Tween = camera.get_meta("fov_tween")
+	var tar_cam: Camera3D = target.camera_3d
+	if tar_cam == null: return
+	if tar_cam.has_meta("fov_tween"):
+		var old: Tween = tar_cam.get_meta("fov_tween")
 		if old and old.is_valid():
 			old.kill()
-	camera.fov = from
+	tar_cam.fov = from
 	var tween := create_tween()
-	camera.set_meta("fov_tween", tween)
+	tar_cam.set_meta("fov_tween", tween)
 	tween.tween_method(
 		func(t: float):
-			if camera == null: return
-			camera.fov = lerpf(from, to, apply_interp(kind, t)),
+			if tar_cam == null: return
+			tar_cam.fov = lerpf(from, to, apply_interp(kind, t)),
 			0.0, 1.0, duration
 	)
 
@@ -306,8 +314,11 @@ func hitbox(parent: Player, size := Vector3.ONE * 10, offset := Vector3.ZERO,
 	query.collision_mask = 1 << (target - 1)
 	
 	var hit: Node3D = null
-	for i in ceili(Engine.physics_ticks_per_second * duration):
+	var elapsed := 0.0
+	while elapsed < duration:
 		await get_tree().physics_frame
+		
+		elapsed += get_physics_process_delta_time() * parent.own_time_scale
 		if not is_instance_valid(parent):
 			return _no_hit()
 		if target == HitboxTargets.BALL and parent.ball != null:

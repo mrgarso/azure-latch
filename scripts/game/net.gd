@@ -70,21 +70,22 @@ func predict_shot(traj:PackedVector3Array) -> void:
 		await gk_dive_from_traj(saved_points)
 
 func gk_dive_from_traj(traj:PackedVector3Array) -> void:
-	if saving or throwing: return
-	saving = true
 	var average_coords := Vector3()
 	for i in traj:
 		average_coords += i
 	average_coords /= traj.size()
-	gk_bot.look_at(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 300), gk_vulnerable_to_dribble)
-	gk_bot.rotation = Vector3.ZERO
-	saving = false
+	await dive(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
 
 func gk_dive(dir:Vector3) -> void:
+	await dive(Vector3(dir.x, gk_bot.global_position.y, dir.z))
+	
+
+func dive(dir:Vector3) -> void:
+	if saving or throwing: return
 	saving = true
-	gk_bot.look_at(Vector3(dir.x, gk_bot.global_position.y, dir.z))
-	await gk_bot.moves.gk_tackles(0.0, true, min(30, horizontal_distance_to_ball() * distance_react_scale * 900), gk_vulnerable_to_dribble)
+	gk_bot.look_at(dir)
+	var force = clamp((horizontal_distance_to_ball() * distance_react_scale * 900), 5, 12.5)
+	await gk_bot.moves.gk_tackles(0.0, true, force, gk_vulnerable_to_dribble)
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 

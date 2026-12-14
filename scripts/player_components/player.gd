@@ -28,6 +28,7 @@ class_name Player
 @export var pause_menu: PauseMenu
 @export var cooldown_holder: CooldownHolder
 @export var own_time_scale := 1.0
+@export var camera_3d: Camera3D
 
 var is_on_ground := true
 var stun_time := 0.0
