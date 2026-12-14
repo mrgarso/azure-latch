@@ -8,14 +8,18 @@ class_name Net
 @export var gk_bot: Player
 @export var gk_dive_area := 4.0
 @export var gk_threshold := Vector3(gk_dive_area,100,gk_dive_area)
+@export var time_between_dives := 0.75
 @export var react_time := 0.25
 @export var distance_react_scale := 0.0045
 @export var gk_vulnerable_to_dribble := false
+var last_dive := 0.0
 var ball_to_follow : Ball = null
 var gk_in_area := true
 var point_selected := 0
 var goal_value := 1
 var throwing := false
+var predicting := false
+var reacting := false
 var saving := false
 var players : Array[Player] 
 var nearest_player : Player = null
@@ -48,7 +52,8 @@ func find_nearest_player(team_needed := "") -> void:
 					nearest_player = i
 
 func predict_shot(traj:PackedVector3Array) -> void:
-	if saving: return
+	if saving or throwing or predicting or last_dive < time_between_dives: return
+	predicting = true
 	var saved_points: PackedVector3Array
 	var ball_pos := field.match_ball.global_position
 	var gk_pos := gk_bot.global_position
@@ -63,40 +68,47 @@ func predict_shot(traj:PackedVector3Array) -> void:
 	if !saved_points.is_empty():
 		field.match_ball.check_predict_points(saved_points)
 		var time := (horizontal_distance_to_ball() * distance_react_scale) * 1.125
+		await SB.wait(time)
 		if ball_pos.y > gk_pos.y:
 			gk_bot.jump()
-			await SB.wait(0.05)
-		await get_tree().create_timer(time).timeout
+			await SB.wait(0.03)
+		
 		await gk_dive_from_traj(saved_points)
+	predicting = false
 
 func gk_dive_from_traj(traj:PackedVector3Array) -> void:
 	var average_coords := Vector3()
 	for i in traj:
 		average_coords += i
 	average_coords /= traj.size()
-	await dive(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z))
+	await dive(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z), 0.0, "predictity")
 
 func gk_dive(dir:Vector3) -> void:
-	await dive(Vector3(dir.x, gk_bot.global_position.y, dir.z))
+	await dive(Vector3(dir.x, gk_bot.global_position.y, dir.z), 0.0, "proximity")
 	
 
-func dive(dir:Vector3) -> void:
+func dive(dir:Vector3, extra_force := 0.0, where := "") -> void:
 	if saving or throwing: return
 	saving = true
+	print(where)
+	last_dive = 0.0
 	gk_bot.look_at(dir)
-	var force = clamp((horizontal_distance_to_ball() * distance_react_scale * 900), 5, 12.5)
+	var force = clamp((horizontal_distance_to_ball() * distance_react_scale * 900), 2.5, 8.5) + extra_force
+	if field.match_ball.curve_elapsed > 1.5:
+		force = clamp((horizontal_distance_to_ball() * distance_react_scale * 900), 2.5, 25) + extra_force
 	await gk_bot.moves.gk_tackles(0.0, true, force, gk_vulnerable_to_dribble)
 	gk_bot.rotation = Vector3.ZERO
 	saving = false
 
 func _physics_process(delta: float) -> void:
+	delta *= gk_bot.own_time_scale
 	if throwing:
 		find_nearest_player()
 		gk_bot.look_at(nearest_player.global_position)
 		return
 	if !field.match_ball or saving or gk_bot.stun_time > 0.0 or gk_bot.using_move:
 		return
-	
+	last_dive += delta
 	
 	var ball := field.match_ball
 	var ball_pos := ball.global_position
@@ -106,12 +118,17 @@ func _physics_process(delta: float) -> void:
 		gk_bot.ball.global_position = gk_bot.ball_holder.global_position
 	
 	if ball_pos.distance_squared_to(global_position) <= 215.0 and gk_bot.ball == null:
-		if ball_pos.y > gk_bot.global_position.y:
-			gk_bot.jump()
-			await SB.wait(0.03)
-		await gk_dive(ball_pos)
-		if gk_bot.ball != null:
-			await get_tree().create_timer(0.5).timeout
+		if !reacting and last_dive >= time_between_dives:
+			reacting = true
+			if ball_pos.y > gk_bot.global_position.y:
+				gk_bot.jump()
+				await SB.wait(0.06)
+			var now_pos: Vector3 = ball.global_position
+			if now_pos.distance_squared_to(global_position) <= 215.0 and gk_bot.ball == null:
+				await gk_dive(now_pos)
+				if gk_bot.ball != null:
+					await get_tree().create_timer(0.5).timeout
+			reacting = false
 		return
 	
 	var look_dir := Vector3(ball_pos.x, gk_pos.y, ball_pos.z)
@@ -128,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	if gk_bot.ball == null:
 		gk_bot.global_position.x = lerp(gk_bot.global_position.x ,clampf(gk_pos.x, global_position.x - gk_dive_area * 1.7, global_position.x + gk_dive_area * 1.7), delta * 2)
 		gk_bot.global_position.z = lerp(gk_bot.global_position.z ,clampf(gk_pos.z, global_position.z - gk_dive_area, global_position.z + gk_dive_area), delta * 2)
-		SB.velocity(gk_bot, false, local_offset, delta, 0.9, 40.0, true)
+		SB.velocity(gk_bot, false, local_offset, delta, 0.9, 1.0, true)
 	else:
 		gk_bot.global_position = lerp(gk_bot.global_position, global_position, delta * 5)
 		if gk_bot.global_position.distance_to(global_position) < 10:

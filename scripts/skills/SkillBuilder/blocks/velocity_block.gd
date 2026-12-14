@@ -7,7 +7,7 @@ extends SkillBuilderBlock
 @export var decay := 0.99
 ## If off, the player's normal gravity is used.
 @export var use_custom_gravity := false
-@export var custom_gravity := 0.0
+@export var custom_gravity := 1.0
 @export var override := false
 @export var reset_y := false
 ## If off, the next block runs right away while the velocity keeps going.

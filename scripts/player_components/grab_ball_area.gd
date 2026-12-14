@@ -95,7 +95,7 @@ func volley() -> void:
 	#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
 	SB.play_anim(player, "volley", true, 0.1, 0.92 * (1 + (player_momentum * 0.01)))
 	await SB.wait(0.1 * (1 - (player_momentum * 0.0075)), player.own_time_scale)
-	SB.velocity(player, true, Vector3(0,3.2,0), 0.25 * (1 - (player_momentum * 0.0075)), 0.95, 160, true, true)
+	SB.velocity(player, true, Vector3(0,3.2,0), 0.25 * (1 - (player_momentum * 0.0075)), 0.95, 1.0, true, true)
 	await SB.wait(0.48 * (1 - (player_momentum * 0.0075)), player.own_time_scale)
 	can_grab = true
 	var x := await SB.hitbox(player, Vector3.ONE * (4 + player_momentum * 0.12), Vector3(0,2,0), 0.1, \

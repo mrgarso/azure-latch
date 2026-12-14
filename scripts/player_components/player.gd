@@ -164,6 +164,12 @@ func _physics_process(delta: float) -> void:
 	if stun_time > 0.0: stun_time -= delta
 	move_and_slide()
 
+func active_gravity() -> float:
+	for i in range(impulses.size() - 1, -1, -1):
+		if not is_equal_approx(impulses[i].gravity, 1.0):
+			return gravity * impulses[i].gravity
+	return gravity
+
 func is_playable() -> bool:
 	return mode == "player" and is_multiplayer_authority()
 
@@ -186,12 +192,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	else:
 		can_move = true
 
-func active_gravity() -> float:
-	for i in range(impulses.size() - 1, -1, -1):
-		if not is_equal_approx(impulses[i].gravity, gravity):
-			return impulses[i].gravity
-	return gravity
-
 func tackle(reset_pos := false, tack := false, side := "none") -> void:
 	await moves.tackle_and_dash(reset_pos, tack, side)
 
@@ -205,7 +205,7 @@ func tackled(perpetrator : Player = null, ragdoll := 80.0, bypass := false) -> v
 			var away := perpetrator.global_position.direction_to(global_position)
 			var push := global_transform.basis * away
 			perpetrator.dribbled()
-			SB.velocity(self, true, push * 0.025, 0.5, 0.92, 40.0, true) 
+			SB.velocity(self, true, push * 0.025, 0.5, 0.92, 1.0, true) 
 			
 		SB.play_audio("res://audio/sandevistan1.wav", 120.0, self)
 		SB.screen_flash(self)
@@ -216,9 +216,9 @@ func tackled(perpetrator : Player = null, ragdoll := 80.0, bypass := false) -> v
 		perpetrator.ball = ball
 		var away := perpetrator.global_position.direction_to(global_position)
 		var push := global_transform.basis.inverse() * away
-		SB.velocity(self, true, push * ragdoll, 0.5, 0.92, 40.0, true)
+		SB.velocity(self, true, push * ragdoll, 0.5, 0.92, 1.0, true)
 	else:
-		SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 40.0, true)
+		SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 1.0, true)
 	ball = null
 	SB.fov_change(self, 90, 75, 0.2)
 	await get_tree().physics_frame

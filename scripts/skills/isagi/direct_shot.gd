@@ -15,7 +15,7 @@ static func use(target:Player=null, speed:=1.0, godmode:=false, vulnerable:=fals
 	var had_ball := target.ball != null
 	if !had_ball:
 		for i in 3:
-			SB.velocity(target, true, Vector3(0,0,-1), 0.2, 0.9, 20.0, true, true)
+			SB.velocity(target, true, Vector3(0,0,-1), 0.2, 0.9, 0.25, true, true)
 			await SB.hitbox(target, Vector3(10,10,10), Vector3(), 0.1, SB.HitboxTargets.BALL,
 			true, false, true, true, true)
 	if target.ball != null:

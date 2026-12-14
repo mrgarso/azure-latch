@@ -9,4 +9,4 @@ static func use(target:Player=null, speed:=1.0, godmode:=false, vulnerable:=fals
 	await SB.wait(0.32)
 	target.using_move = false
 	SB.fov_change(target, 80, 75, 0.2)
-	SB.velocity(target, true, Vector3(0,0,-25), 0.15, 0.75, 40.0, true, true)
+	SB.velocity(target, true, Vector3(0,0,-25), 0.15, 0.75, 1.0, true, true)

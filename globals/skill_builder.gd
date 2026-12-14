@@ -33,11 +33,8 @@ func play_audio(path : String, volume := 100.0, holder : Node3D = null, type := 
 	selected.start.emit()
 
 func velocity(target: Player,fade_out := false, direction := Vector3.ZERO, \
-duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override := false, reset_y := false) -> void:
+duration := 1.0, decay := 0.99, custom_gravity := 1.0, override := false, reset_y := false) -> void:
 	var imp := Impulse.new()
-	var changed_gravity := custom_gravity != target.gravity
-	if changed_gravity:
-		target.current_gravity = custom_gravity
 	if reset_y:
 		target.velocity.y = 0.0
 	direction *= 2
@@ -56,11 +53,7 @@ duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override 
 		if fade_out:
 			imp.vec *= pow(decay, target.own_time_scale)
 	target.impulses.erase(imp)
-	if changed_gravity:
-		target.current_gravity = target.gravity
-		for other in target.impulses:
-			if not is_equal_approx(other.gravity, target.gravity):
-				target.current_gravity = other.gravity
+
 
 func clear_velocities(target : Player) -> void:
 	for imp in target.impulses:
