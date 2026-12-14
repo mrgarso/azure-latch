@@ -14,7 +14,7 @@ class_name Player
 @export var accel := 10.0
 @export var frict := 10.0
 @export var jump_speed := 35.0
-@export var gravity := 40.0
+@export var gravity := 160.0
 @export var header_reset_time := 1.25
 @export var ball_holder: Node3D
 @export var model: Model
@@ -27,6 +27,7 @@ class_name Player
 @export var screen_effects: CanvasLayer
 @export var pause_menu: PauseMenu
 @export var cooldown_holder: CooldownHolder
+@export var own_time_scale := 1.0
 
 var is_on_ground := true
 var stun_time := 0.0
@@ -67,7 +68,7 @@ var sides := Vector3.ZERO
 var up := Vector3.ZERO
 var movement := Vector3.ZERO
 var impulses: Array[Impulse] = []
-var anim_to_velocity_scaler := 0.05
+var anim_to_velocity_scaler := 0.125
 var header_count := 0:
 	set(val):
 		if val != 0:
@@ -93,6 +94,7 @@ func _ready() -> void:
 	current_speed = speed
 
 func _physics_process(delta: float) -> void:
+	delta *= own_time_scale
 	if !dummy_behaving and mode == "dummy":
 		dummy_behaving = true
 		for i in dummy_behaviours:
@@ -126,7 +128,7 @@ func _physics_process(delta: float) -> void:
 			var target_angle := atan2(flat_vel.x, flat_vel.z)
 			model.rotation.y = lerp_angle(model.rotation.y, target_angle, 10.0 * delta)
 	
-	movement = ((direction.x * sides) + (direction.y * forw)) * current_speed
+	movement = (((direction.x * sides) + (direction.y * forw)) * current_speed)
 	
 	if direction:
 		velocity.x = lerp(velocity.x, movement.x, delta * accel)
@@ -149,7 +151,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = lerp(velocity.y, override_impulse_sum.y * current_speed, delta * accel)
 	
 	if !is_on_floor():
-		velocity.y -= current_gravity * delta * 4
+		velocity.y -= active_gravity() * delta * own_time_scale
 		if current_air_time < air_time:
 			current_air_time += delta
 		else:
@@ -168,12 +170,12 @@ func handle_input(impulse_sum: Vector3, override_impulse_sum: Vector3) -> void:
 	if using_move:
 		direction = Vector2(impulse_sum.x, impulse_sum.z)
 	elif can_move and stun_time <= 0.0 and is_playable():
-		direction = Input.get_vector("a", "d", "w", "s")
+		direction = Input.get_vector("a", "d", "w", "s") * own_time_scale
 		if is_on_floor() and Input.is_action_pressed("space"):
 			jump()
 
 func jump() -> void:
-	velocity.y = jump_speed
+	velocity.y = jump_speed * own_time_scale
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if is_playable():
@@ -182,6 +184,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		can_move = false
 	else:
 		can_move = true
+
+func active_gravity() -> float:
+	for i in range(impulses.size() - 1, -1, -1):
+		if not is_equal_approx(impulses[i].gravity, gravity):
+			return impulses[i].gravity
+	return gravity
 
 func tackle(reset_pos := false, tack := false, side := "none") -> void:
 	await moves.tackle_and_dash(reset_pos, tack, side)

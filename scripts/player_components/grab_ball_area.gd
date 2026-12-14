@@ -31,6 +31,7 @@ var kick_strength := 5.0
 var ball_curve_friction := 1.0
 
 func _physics_process(delta: float) -> void:
+	delta *= player.own_time_scale
 	if hold_time < kick_modes[0]:
 		kick_strength = kick_strengths[0] * strength
 	elif hold_time < kick_modes[1]:
@@ -47,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			player.model.set_modulate(Color(1,1,1, -pitch_up * 8.0 + 2), true)
 			var pitch_scale := pow(cos(pitch_up), curve_pitch_power)
 			
-			var lateral_speed := ( -player.velocity.dot(player.sides) * player.speed_on_ball)
+			var lateral_speed := ( -player.velocity.dot(player.sides) * player.speed_on_ball) / player.own_time_scale
 			var curvature_dir: Vector3 = player.up * (sidespin_amount * -(lateral_speed * 2.0)) + player.sides * topspin_amount
 			var effective_curve_force := curvature_force * strength * pitch_scale
 			
@@ -93,9 +94,9 @@ func volley() -> void:
 	volleying = true
 	#SB.fov_change(player, 75, 60, 0.55, SB.Interp.EXPO_IN)
 	SB.play_anim(player, "volley", true, 0.1, 0.92 * (1 + (player_momentum * 0.01)))
-	await SB.wait(0.1 * (1 - (player_momentum * 0.0075)))
-	SB.velocity(player, true, Vector3(0,3.2,0), 0.25 * (1 - (player_momentum * 0.0075)), 0.9, 1, true, true)
-	await SB.wait(0.48 * (1 - (player_momentum * 0.0075)))
+	await SB.wait(0.1 * (1 - (player_momentum * 0.0075)), player.own_time_scale)
+	SB.velocity(player, true, Vector3(0,3.2,0), 0.25 * (1 - (player_momentum * 0.0075)), 0.95, 160, true, true)
+	await SB.wait(0.48 * (1 - (player_momentum * 0.0075)), player.own_time_scale)
 	can_grab = true
 	var x := await SB.hitbox(player, Vector3.ONE * (4 + player_momentum * 0.12), Vector3(0,2,0), 0.1, \
 	SB.HitboxTargets.BALL)
@@ -124,9 +125,10 @@ func _on_area_entered(area: Node3D) -> void:
 	var target :Node3D= area.get_parent()
 	if target is Ball and can_grab and ball == null and target.current_owner == null and target.can_grab:
 		target = target as Ball
+		var height := target.global_position.y - player.global_position.y
 		player.ball = target
 		target.current_owner = player
-		if !player.is_on_floor() and !player.using_move and !volleying:
+		if !player.is_on_floor() and !player.using_move and !volleying and height > 0.0:
 			header(target)
 
 func _on_area_exited(area: Node3D) -> void:

@@ -15,7 +15,10 @@ func _ready() -> void:
 			"music":
 				volume_linear *= UsP.music_volume
 		play())
+		
 
 func _process(delta: float) -> void:
 	if holder and holder.is_inside_tree():
 		global_position = holder.global_position
+		if holder.has_meta("own_time_scale"):
+			pitch_scale = holder.own_time_scale

@@ -15,8 +15,8 @@ static func use(target:Player=null, speed:=1.0, godmode:=false, vulnerable:=fals
 			if x.collided != null:
 				SB.fov_change(target, 80, 75, 0.1)
 				SB.clear_velocities(target)
-				SB.kick(target, Vector3(0,1,1), 45, true, 2.0, true)
-				SB.velocity(target, true, Vector3(0, 0, -2.6), first_dash_duration, 0.97)
+				SB.kick(target, Vector3(0,1,1), 45, true, 1.4, true)
+				SB.velocity(target, true, Vector3(0, 0, -2.8), first_dash_duration, 0.98)
 				await SB.wait(0.5)
 				await SB.hitbox(target, Vector3.ONE * 5, Vector3.ZERO, first_dash_duration, SB.HitboxTargets.BALL)
 			target.using_move = false

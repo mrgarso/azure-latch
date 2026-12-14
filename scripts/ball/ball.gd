@@ -13,7 +13,7 @@ class_name Ball
 @export var detection: Area3D
 @export var trajectory_mesh: MeshInstance3D
 @export var curve_friction := 1.0
-@export var grab_cooldown := 0.2
+@export var grab_cooldown := 0.3
 @export var physics_steps := 6
 @export var resting_threshold := 7.0
 @export var trail_3d: Trail3D
@@ -160,6 +160,7 @@ fast_rays := false) -> Dictionary:
 		"curve_velocity": curve_velocity, "curvature": curvature, "collided" : collided}
 
 func _physics_process(delta: float) -> void:
+	delta *= speed_scale
 	last_bounce += delta
 	if current_grab_cooldown <= 0.0: set_grab(current_owner == null)
 	if current_owner:

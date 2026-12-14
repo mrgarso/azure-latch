@@ -90,7 +90,7 @@ speed = 13.5
 speed_on_ball = 8.5
 ball_holder = NodePath("ball_holder")
 model = NodePath("body")
-spring_arm_3d = NodePath("shoulder/SpringArm3D")
+spring_arm_3d = NodePath("shoulder/Spring_current")
 grab_ball_area = NodePath("grab_ball_area")
 fps_label = NodePath("screen_effects/fps_label")
 moves = NodePath("movement")
@@ -103,21 +103,57 @@ cooldown_holder = NodePath("UI/cooldown_holder")
 [node name="body" parent="." unique_id=1888983923 instance=ExtResource("6_f1ej7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, 0)
 
+[node name="Skeleton3D" parent="body/rig" parent_id_path=PackedInt32Array(1888983923, 591074689) index="1" unique_id=1198726630]
+bones/0/position = Vector3(0, 0.97835875, 0.029848687)
+bones/0/rotation = Quaternion(-0.04206988, 1.1910372e-07, -5.0151145e-09, 0.99911463)
+bones/1/rotation = Quaternion(-0.055673946, 4.9870854e-14, -1.3273703e-08, 0.998449)
+bones/2/rotation = Quaternion(-0.08337937, -1.1879421e-07, -9.939587e-09, 0.9965179)
+bones/3/rotation = Quaternion(0.13322972, 2.0507001e-14, -1.0331839e-14, 0.9910852)
+bones/4/rotation = Quaternion(0.23428598, 1.1589139e-07, 2.7929048e-08, 0.97216773)
+bones/5/rotation = Quaternion(-0.09485698, 2.4758588e-14, -2.2615659e-08, 0.9954909)
+bones/6/rotation = Quaternion(-0.016361754, 1.5788096e-14, -3.900944e-09, 0.9998661)
+bones/8/position = Vector3(0.017580247, 0.26656953, -0.014589835)
+bones/8/rotation = Quaternion(-0.41373467, 0.61650395, -0.54054695, 0.39567086)
+bones/9/rotation = Quaternion(0.19006005, 0.18563356, -0.015803093, 0.9639334)
+bones/11/position = Vector3(-0.017580247, 0.26656953, -0.014589835)
+bones/11/rotation = Quaternion(0.41373467, 0.61650395, -0.54054695, -0.39567086)
+bones/12/rotation = Quaternion(0.19006005, -0.18563356, 0.015803093, 0.9639334)
+bones/13/rotation = Quaternion(-0.12604164, -0.7435095, -0.2981085, 0.5851825)
+bones/15/position = Vector3(0.091913566, 0.06642003, 0.024331123)
+bones/15/rotation = Quaternion(0.9994329, -0.0050176005, 0.00079072267, 0.033287756)
+bones/16/rotation = Quaternion(0.21665993, -0.0005183548, -0.009773928, 0.9761981)
+bones/17/rotation = Quaternion(-0.6934639, -0.003606498, 0.0036415304, 0.7204731)
+bones/18/rotation = Quaternion(7.1517206e-08, 0.98688877, -0.16140197, 5.4509314e-07)
+bones/20/rotation = Quaternion(0.9994329, 0.0050176107, -0.0007904245, 0.03328775)
+bones/21/rotation = Quaternion(0.21665993, 0.0005183224, 0.00977396, 0.9761981)
+bones/22/rotation = Quaternion(-0.6934639, 0.00360648, -0.0036415432, 0.7204731)
+bones/23/rotation = Quaternion(-7.173666e-08, 0.98688877, -0.16140196, -5.4509314e-07)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=17540328]
 shape = SubResource("CapsuleShape3D_yf5fn")
 
 [node name="shoulder" type="Node3D" parent="." unique_id=874170208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6922631, 0.98996544, 0.44566786)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="shoulder" unique_id=1034410229]
+[node name="Spring_current" type="SpringArm3D" parent="shoulder" unique_id=1034410229]
 collision_mask = 8
 spring_length = 7.0
 
-[node name="Camera3D" type="Camera3D" parent="shoulder/SpringArm3D" unique_id=486711523 node_paths=PackedStringArray("spring_arm_3d", "shoulder", "player")]
+[node name="Camera3D" type="Camera3D" parent="shoulder/Spring_current" unique_id=486711523 node_paths=PackedStringArray("spring_current", "spring_ball", "spring_front", "shoulder", "player")]
 script = ExtResource("2_g2els")
-spring_arm_3d = NodePath("..")
+spring_current = NodePath("..")
+spring_ball = NodePath("../../Spring_ball")
+spring_front = NodePath("../../Spring_front")
 shoulder = NodePath("../..")
 player = NodePath("../../..")
+
+[node name="Spring_ball" type="SpringArm3D" parent="shoulder" unique_id=1795370116]
+collision_mask = 8
+spring_length = 7.0
+
+[node name="Spring_front" type="SpringArm3D" parent="shoulder" unique_id=2058689368]
+collision_mask = 8
+spring_length = 7.0
 
 [node name="ball_holder" type="Node3D" parent="." unique_id=1219057852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7350058, -0.9713367)
@@ -309,7 +345,7 @@ kick_strengths = Array[float]([20.0, 30.0, 50.0])
 ball_holder = NodePath("../ball_holder")
 ball_header_holder = NodePath("../ball_header_holder")
 player = NodePath("..")
-camera_3d = NodePath("../shoulder/SpringArm3D/Camera3D")
+camera_3d = NodePath("../shoulder/Spring_current/Camera3D")
 time_for_curve = 1.8
 curvature_force = 0.69
 

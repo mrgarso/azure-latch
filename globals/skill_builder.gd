@@ -13,6 +13,13 @@ func _ready() -> void:
 	for i in queantity_of_audios:
 		audio_holder.add_child(AudioPlayer.new())
 
+func play_camera(parent : Node3D, anim_name : String) -> void:
+	pass
+
+func camera(parent : Node3D, target : Node3D = null, position := Vector3(), rotation := Vector3(), \
+final_position := Vector3(), final_rotation := Vector3()) -> void:
+	pass
+
 func play_audio(path : String, volume := 100.0, holder : Node3D = null, type := "sfx") -> void:
 	var selected :AudioPlayer= audio_holder.get_child(current_audio)
 	current_audio = (current_audio + 1) % queantity_of_audios
@@ -34,18 +41,20 @@ duration := 1.0, decay := 0.99, custom_gravity :float= target.gravity, override 
 	if reset_y:
 		target.velocity.y = 0.0
 	direction *= 2
-	imp.vec = direction
+	imp.vec = direction * target.own_time_scale
 	imp.override = override
 	imp.gravity = custom_gravity
 	target.impulses.append(imp)
-	for i in ceili(Engine.physics_ticks_per_second * duration):
+	var elapsed := 0.0
+	while elapsed < duration:
 		await get_tree().physics_frame
 		if not is_instance_valid(target):
 			return
 		if imp.cleared:
 			break
+		elapsed += get_physics_process_delta_time() * target.own_time_scale
 		if fade_out:
-			imp.vec *= decay
+			imp.vec *= pow(decay, target.own_time_scale)
 	target.impulses.erase(imp)
 	if changed_gravity:
 		target.current_gravity = target.gravity
@@ -62,7 +71,7 @@ func clear_velocities(target : Player) -> void:
 func play_anim(target : Player, anim_name : String, override := false, blend := -1.0, speed := 1.0) -> void:
 	var ap := target.model.animation_player
 	var custom_playing := ap.is_playing() and ap.current_animation not in target.DEFAULT_ANIMS
-	
+	speed *= target.own_time_scale
 	if override or !custom_playing or ap.current_animation == anim_name:
 		if ap.current_animation == anim_name:
 			ap.stop()
@@ -76,8 +85,8 @@ func is_looking_at(from: Node3D, target: Node3D, tolerance_deg := 5.0) -> bool:
 	var to_target := target.global_position - from.global_position
 	return forward.angle_to(to_target) <= deg_to_rad(tolerance_deg)
 
-func wait(secs := 1.0) -> void:
-	await get_tree().create_timer(secs).timeout
+func wait(secs := 1.0, scale := 1.0) -> void:
+	await get_tree().create_timer(secs / scale).timeout
 
 func afterimage(target: Player, quantity := 5, in_between := 0.1,
 		duration := 1.0, custom_color := Color(1, 1, 1, 1), offset := Vector3.ZERO) -> void:
@@ -195,6 +204,7 @@ y_aimable := false, y_min := 0.0, y_max := 0.0) -> void:
 	curvature_dir = target.transform.basis.orthonormalized() * curvature_dir
 	var traj_ball_traj := PackedVector3Array()
 	subject.velocity = Vector3.ZERO
+	speed *= target.own_time_scale
 	if show_traj:
 		var changed := final_direction.distance_to(stored_final_direction) > 0.005 \
 			or curvature_dir.distance_to(stored_curvature_dir) > 0.005 \

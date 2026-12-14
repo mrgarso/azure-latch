@@ -7,9 +7,9 @@ static func use(target:Player=null, speed:=1.0, godmode:=false, vulnerable:=fals
 	var pitch_up := clampf(target.spring_arm_3d.rotation.x, 0.0, PI / 2.0)
 	target.model.set_modulate(Color(1,1,1, -pitch_up * 8.0 + 2), true)
 	target.using_move = true
-	SB.play_anim(target, "direct_shot", true, 0.1, 1.0 * (1 + (player_momentum * 0.005)))
+	SB.play_anim(target, "direct_shot", true, 0.1, (1 + (player_momentum * 0.005)),)
 	SB.fov_change(target, 75, 70, 0.35, SkillBuilder.Interp.EXPO_IN)
-	await SB.wait(0.4 * (1 - (player_momentum * 0.005)))
+	await SB.wait(0.4 * (1 - (player_momentum * 0.005)), target.own_time_scale)
 	target.using_move = false
 	SB.fov_change(target, 80, 75, 1.0, SkillBuilder.Interp.EXPO_OUT)
 	var had_ball := target.ball != null
