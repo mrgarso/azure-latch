@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dsklmg0iqr4qy"]
+
+[sub_resource type="GDScript" id="GDScript_ekxnf"]
+script/source = "extends Control
+
+
+func _on__goals_pressed() -> void:
+	get_tree().change_scene_to_file(\"\")
+
+
+func _on_free_play_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/map_selector.tscn\")
+"
+
+[sub_resource type="Theme" id="Theme_l6cm7"]
+default_font_size = 55
+
+[node name="Control" type="Control" unique_id=1390966089]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ekxnf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=645545946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 273.0
+offset_bottom = -273.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="free_play" type="Button" parent="HBoxContainer" unique_id=680002335]
+layout_mode = 2
+theme = SubResource("Theme_l6cm7")
+text = "free play"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=381470144]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="100_goals" type="Button" parent="HBoxContainer" unique_id=1992748262]
+layout_mode = 2
+theme = SubResource("Theme_l6cm7")
+text = "100 goals"
+
+[connection signal="pressed" from="HBoxContainer/free_play" to="." method="_on_free_play_pressed"]
+[connection signal="pressed" from="HBoxContainer/100_goals" to="." method="_on__goals_pressed"]

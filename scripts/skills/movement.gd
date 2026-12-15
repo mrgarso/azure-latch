@@ -22,7 +22,7 @@ func gk_throw(power := 90.0, custom_dir := Vector3()) -> void:
 	SB.fov_change(player, 75, 55, 1.0, SB.Interp.EXPO_IN)
 	await SB.wait(1)
 	SB.fov_change(player, 55, 85, 0.5, SB.Interp.EXPO_IN)
-	SB.kick(player, dir, power, true, 1.7, true)
+	SB.kick(player, dir, power, true, 1.4, true)
 	ball.can_grab = false
 	await SB.wait(0.5)
 	SB.fov_change(player, 85, 75, 0.5, SB.Interp.EXPO_IN)
@@ -51,7 +51,7 @@ func gk_tackles(dir := 0.0, custom_velocity := false, velocity := 0.0, dribbleab
 		0.006, SB.HitboxTargets.PLAYERS, true, false)
 		if x.collided:
 			var target := x.collided as Player
-			target.tackled(player, 12.0, !dribbleable)
+			target.tackled(player, 3.0, !dribbleable)
 			if target.dribbling and dribbleable:
 				break
 	@warning_ignore("integer_division")
@@ -65,7 +65,7 @@ func gk_tackles(dir := 0.0, custom_velocity := false, velocity := 0.0, dribbleab
 		0.006, SB.HitboxTargets.PLAYERS, true, false)
 		if x.collided:
 			var target := x.collided as Player
-			target.tackled(player, 12.0, !dribbleable)
+			target.tackled(player, 3.0, !dribbleable)
 			if target.dribbling and dribbleable:
 				break
 	SB.clear_velocities(player)
@@ -105,7 +105,8 @@ func tackle_and_dash(reset_position := false, tackle := true, pre_dir := "none")
 					SB.fov_change(player, 80, 75, 0.6, SB.Interp.EXPO_IN)
 					SB.velocity(player, true, Vector3(0,0,-1), 0.4, 0.9, 1.0, true)
 					target.tackled(player, 2)
-					if target.dribbling: break
+					if target.dribbling:
+						break
 			enemy_tackled = await SB.hitbox(player, Vector3(2.5, 5.0, 2.5), Vector3(0, -2.5, 0), \
 			(Engine.time_scale / Engine.physics_ticks_per_second) * 1, SB.HitboxTargets.PLAYERS, \
 			true, false, false, true)

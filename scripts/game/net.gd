@@ -164,10 +164,9 @@ func gk_throw():
 	var ball := gk_bot.ball
 	ball.can_goal = false
 	ball.can_grab = false
-	for i in 3:
-		gk_bot.look_at(nearest_player.global_position)
-	await gk_bot.moves.gk_throw(max(gk_bot.global_position.distance_to(nearest_player.global_position) * 1.5, 40))
-	await get_tree().create_timer(0.5).timeout
+	gk_bot.look_at(nearest_player.global_position)
+	await gk_bot.moves.gk_throw(max(gk_bot.global_position.distance_to(nearest_player.global_position * 1.5), 40))
+	await SB.wait(0.5)
 	throwing = false
 	ball.can_goal = true
 	ball.can_grab = true

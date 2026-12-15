@@ -23,11 +23,7 @@ func _process(delta: float) -> void:
 
 func _on_play_pressed() -> void:
 	play.disabled = true
-	if Ip.text.is_empty():
-		await Online.host()
-		get_tree().change_scene_to_file("res://scenes/map_selector.tscn")
-	else:
-		Online.join(Ip.text.strip_edges())
+	get_tree().change_scene_to_file("res://scenes/mode_selector.tscn")
 
 func _on_connected() -> void:
 	get_tree().change_scene_to_file("res://scenes/map_selector.tscn")

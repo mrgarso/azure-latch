@@ -11,7 +11,7 @@ default_font_size = 69
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
 font_size = 20
 
-[node name="main_menu" type="Control" unique_id=212682580 node_paths=PackedStringArray("name_id", "Port", "Ip", "play", "options", "quit")]
+[node name="main_menu" type="Control" unique_id=212682580 node_paths=PackedStringArray("Port", "Ip", "play", "options", "quit")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
-name_id = NodePath("")
 Port = NodePath("VContainer/Control/HBoxContainer/port")
 Ip = NodePath("VContainer/Control/HBoxContainer/ip")
 play = NodePath("VContainer/Buttons/VButtonsContainer/play")
@@ -71,6 +70,7 @@ custom_minimum_size = Vector2(164, 0)
 layout_mode = 2
 
 [node name="ip" type="LineEdit" parent="VContainer/Control/HBoxContainer" unique_id=1347681242]
+visible = false
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 placeholder_text = "ip"

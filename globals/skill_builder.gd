@@ -375,13 +375,12 @@ func _is_valid_target(target: Player, parent: Player, include_ball_holder: bool,
 func time_scale(scale := 1.0) -> void:
 	Engine.time_scale = scale
 
-func player_state(target : Player = null, grab_ball := true, iframes := false, duration := 1.0) -> void:
-	var before := {
-		"grab": target.can_grab_ball,
-		}
+func player_state(target : Player = null, grab_ball := true, iframes := false, true_iframes := false, \
+dribbling := false) -> void:
 	target.can_grab_ball = grab_ball
-	await wait(duration * 60)
-	target.can_grab_ball = before.grab
+	target.iframes = iframes
+	target.true_iframes = true_iframes
+	target.dribbling = dribbling
 
 func pop_up_camera(relative_to : Player, pos := Vector3(), rot := Vector3()) -> void:
 	pass

@@ -199,8 +199,13 @@ func dribbled() -> void:
 	SB.play_anim(self, "ragdolled", true)
 	stun_time += 3.0
 
-func tackled(perpetrator : Player = null, ragdoll := 80.0, bypass := false) -> void:
+func tackled(perpetrator : Player = null, ragdoll := 10.0, bypass := false) -> void:
+	if iframes:
+		return
+	if true_iframes and !bypass:
+		return
 	if dribbling and !bypass:
+		iframes = true
 		if perpetrator: 
 			var away := perpetrator.global_position.direction_to(global_position)
 			var push := global_transform.basis * away
@@ -209,19 +214,21 @@ func tackled(perpetrator : Player = null, ragdoll := 80.0, bypass := false) -> v
 			
 		SB.play_audio("res://audio/sandevistan1.wav", 120.0, self)
 		SB.screen_flash(self)
-		return
-	stun_time += 1.0
-	SB.fov_change(self, 120, 90, 0.1)
-	if perpetrator:
-		perpetrator.ball = ball
-		var away := perpetrator.global_position.direction_to(global_position)
-		var push := global_transform.basis.inverse() * away
-		SB.velocity(self, true, push * ragdoll, 0.5, 0.92, 1.0, true)
+		await SB.wait(0.5)
+		iframes = false
 	else:
-		SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 1.0, true)
-	ball = null
-	SB.fov_change(self, 90, 75, 0.2)
-	await get_tree().physics_frame
+		stun_time += 1.0
+		SB.fov_change(self, 120, 90, 0.1)
+		if perpetrator:
+			perpetrator.ball = ball
+			var away := perpetrator.global_position.direction_to(global_position)
+			var push := global_transform.basis.inverse() * away
+			SB.velocity(self, true, push * ragdoll, 0.5, 0.92, 1.0, true)
+		else:
+			SB.velocity(self, true, Vector3(0,0,ragdoll), 0.5, 0.92, 1.0, true)
+		ball = null
+		SB.fov_change(self, 90, 75, 0.2)
+		await get_tree().physics_frame
 
 func setup_visibility(_visible : bool) -> void:
 	ui.visible = _visible
