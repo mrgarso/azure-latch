@@ -2,6 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://b14r718ui0771" path="res://assets/goal_1152x648_solid.png" id="1_rkkee"]
 
+[sub_resource type="GDScript" id="GDScript_rkkee"]
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	await $AnimationPlayer.animation_finished
+	queue_free()
+"
+
 [sub_resource type="Animation" id="Animation_npenu"]
 length = 0.001
 tracks/0/type = "value"
@@ -31,6 +41,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_ph4nb"]
 resource_name = "goal"
+length = 0.5
 capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -39,7 +50,7 @@ tracks/0/path = NodePath("TextureRect:modulate")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0.0333333, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 2,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -51,7 +62,7 @@ tracks/1/path = NodePath("TextureRect:offset_transform_position_ratio")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.2666667, 1),
+"times": PackedFloat32Array(0, 0.06666663, 0.13333334, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, -0.71), Vector2(0, 0.243), Vector2(0, 0.11), Vector2(0, 0.025)]
@@ -63,7 +74,8 @@ _data = {
 &"goal": SubResource("Animation_ph4nb")
 }
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1294904410]
+[node name="goal_flash" type="CanvasLayer" unique_id=1294904410]
+script = SubResource("GDScript_rkkee")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1081760880]
 offset_right = 40.0
@@ -73,3 +85,4 @@ texture = ExtResource("1_rkkee")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1219255110]
 libraries/ = SubResource("AnimationLibrary_6h7qg")
+autoplay = &"goal"

@@ -18,9 +18,9 @@ func gk_throw(power := 90.0, custom_dir := Vector3()) -> void:
 	var ball := player.ball
 	player.shooting = true
 	player.using_move = true
-	var dir := custom_dir if custom_dir != Vector3() else Vector3(0,1,1)
+	var dir := custom_dir if custom_dir != Vector3() else Vector3(0,-0.5,1)
 	SB.fov_change(player, 75, 55, 1.0, SB.Interp.EXPO_IN)
-	await SB.wait(1)
+	await SB.wait(0.5)
 	SB.fov_change(player, 55, 85, 0.5, SB.Interp.EXPO_IN)
 	SB.kick(player, dir, power, true, 1.4, true)
 	ball.can_grab = false

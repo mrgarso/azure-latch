@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 
 func get_players() -> Array[Player]:
 	var list : Array[Player]
-	for i in get_child_count():
+	for i in get_child_count(true):
 		var current_child := get_child(i)
 		if current_child.get_script() == Player:
 			list.append(current_child)

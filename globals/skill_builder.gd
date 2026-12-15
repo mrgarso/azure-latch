@@ -373,7 +373,10 @@ func _is_valid_target(target: Player, parent: Player, include_ball_holder: bool,
 	return true
 
 func time_scale(scale := 1.0) -> void:
-	Engine.time_scale = scale
+	var field := get_tree().current_scene as Field
+	for i in field.players:
+		print(i)
+		i.own_time_scale = scale
 
 func player_state(target : Player = null, grab_ball := true, iframes := false, true_iframes := false, \
 dribbling := false) -> void:

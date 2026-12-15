@@ -26,15 +26,16 @@ var nearest_player : Player = null
 
 
 func _ready() -> void:
-	find_nearest_player()
+	find_nearest_player("", [gk_bot])
 	field.ball_kicked.connect(predict_shot)
 	ball_to_follow = field.match_ball
 
-func find_nearest_player(team_needed := "") -> void:
+func find_nearest_player(team_needed := "", exclude : Array[Player] = []) -> void:
 	players = field.get_players()
 	nearest_player = null
 	if team_needed == "":
 		for i in players:
+			if i in exclude: continue
 			if nearest_player == null:
 				nearest_player = i
 			else:
@@ -43,6 +44,7 @@ func find_nearest_player(team_needed := "") -> void:
 					nearest_player = i
 	else:
 		for i in players:
+			if i in exclude: continue
 			if i.team != team_needed: continue
 			if nearest_player == null:
 				nearest_player = i
@@ -81,16 +83,15 @@ func gk_dive_from_traj(traj:PackedVector3Array) -> void:
 	for i in traj:
 		average_coords += i
 	average_coords /= traj.size()
-	await dive(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z), 0.0, "predictity")
+	await dive(Vector3(average_coords.x, gk_bot.global_position.y, average_coords.z), 0.0)
 
 func gk_dive(dir:Vector3) -> void:
-	await dive(Vector3(dir.x, gk_bot.global_position.y, dir.z), 0.0, "proximity")
+	await dive(Vector3(dir.x, gk_bot.global_position.y, dir.z), 0.0)
 	
 
-func dive(dir:Vector3, extra_force := 0.0, where := "") -> void:
+func dive(dir:Vector3, extra_force := 0.0) -> void:
 	if saving or throwing: return
 	saving = true
-	print(where)
 	last_dive = 0.0
 	gk_bot.look_at(dir)
 	var force = clamp((horizontal_distance_to_ball() * distance_react_scale * 900), 2.5, 8.5) + extra_force
@@ -103,7 +104,7 @@ func dive(dir:Vector3, extra_force := 0.0, where := "") -> void:
 func _physics_process(delta: float) -> void:
 	delta *= gk_bot.own_time_scale
 	if throwing:
-		find_nearest_player()
+		find_nearest_player("", [gk_bot])
 		gk_bot.look_at(nearest_player.global_position)
 		return
 	if !field.match_ball or saving or gk_bot.stun_time > 0.0 or gk_bot.using_move:
@@ -159,13 +160,13 @@ func horizontal_distance_to_ball() -> float:
 	
 
 func gk_throw():
-	find_nearest_player()
+	find_nearest_player("", [gk_bot])
 	throwing = true
 	var ball := gk_bot.ball
 	ball.can_goal = false
 	ball.can_grab = false
 	gk_bot.look_at(nearest_player.global_position)
-	await gk_bot.moves.gk_throw(max(gk_bot.global_position.distance_to(nearest_player.global_position * 1.5), 40))
+	await gk_bot.moves.gk_throw(clamp(gk_bot.global_position.distance_to(nearest_player.global_position) * 1.5, 30, 90))
 	await SB.wait(0.5)
 	throwing = false
 	ball.can_goal = true
@@ -182,10 +183,12 @@ func _on_goal_area_area_entered(area: Area3D) -> void:
 	if target.current_owner != null: return
 	if !target.can_goal: return
 	SB.screen_flash(target.last_owner, Color(0.5,0.5,0.5, 0.4), 1.0)
+	var goal_flash :PackedScene= load("res://scenes/ui_stuff/goal_flash.tscn")
+	add_child(goal_flash.instantiate())
 	SB.time_scale(0)
 	SB.play_audio("res://audio/goal1_first4s_fade.wav", 30, target.last_owner)
 	target.can_goal = false
-	while Engine.time_scale < 1:
+	while gk_bot.own_time_scale < 1:
 		await get_tree().physics_frame
 		SB.time_scale((Engine.time_scale + 0.001) * 1.005)
 	gk_bot.ball = target
