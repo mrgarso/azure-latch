@@ -19,7 +19,7 @@ static func use(target:Player=null, speed:=1.0, godmode:=false, vulnerable:=fals
 			await SB.hitbox(target, Vector3(10,10,10), Vector3(), 0.1, SB.HitboxTargets.BALL,
 			true, false, true, true, true)
 	if target.ball != null:
-		SB.play_audio("res://audio/gunshot_only.wav", 120.0, target)
+		SB.play_audio("res://audio/gunshot_only.wav", 60.0, target)
 		SB.kick(target, Vector3(0,-pitch_up * 0.35,1), 85, true, 1.3 if had_ball else 1.4, true, Vector3(-pitch_up,0,0), \
-		1.0, 10.0, true, -0.5, 0.0)
+		1.0, 10.0, true, -0.5, 0.0, Color.BLUE, Color(0.2, 0.2, 2.0, 2.0))
 	

@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bv4enu486jfl1" path="res://assets/misc/png files/ball_marker.png" id="2_cxlvu"]
 [ext_resource type="Shader" uid="uid://b864kwlk6i8r4" path="res://shaders/ball_trail.gdshader" id="4_4dx81"]
 [ext_resource type="Texture2D" uid="uid://f48va43o23m7" path="res://assets/who is this.jpeg" id="4_eew57"]
+[ext_resource type="Texture2D" uid="uid://dwjg6jum7xfg" path="res://assets/dark_circle.png" id="5_eew57"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+[sub_resource type="SphereMesh" id="SphereMesh_33fxd"]
 radius = 0.25
 height = 0.5
 
@@ -26,18 +27,21 @@ render_priority = 0
 shader = ExtResource("4_4dx81")
 shader_parameter/trail_texture = ExtResource("4_eew57")
 
-[node name="ball" type="Node3D" unique_id=251572601 node_paths=PackedStringArray("marker", "mesh", "detection", "trajectory_mesh", "trail_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2710432, 0, 0)
+[node name="ball" type="Node3D" unique_id=251572601 node_paths=PackedStringArray("marker", "mesh", "detection", "trajectory_mesh", "ball_trail", "trail_trail", "omni_light_3d", "shadow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3594079, 0, 1.1738431)
 script = ExtResource("1_7s4qf")
 marker = NodePath("marker")
 air_friction = 0.3
 mesh = NodePath("mesh")
 detection = NodePath("detection")
 trajectory_mesh = NodePath("trajectory_mesh")
-trail_3d = NodePath("Trail3D")
+ball_trail = NodePath("ball_trail")
+trail_trail = NodePath("ball_trail/trail_trail")
+omni_light_3d = NodePath("ball_light")
+shadow = NodePath("SpringArm3D/shadow")
 
 [node name="mesh" type="MeshInstance3D" parent="." unique_id=1648895654]
-mesh = SubResource("SphereMesh_g4v7s")
+mesh = SubResource("SphereMesh_33fxd")
 
 [node name="detection" type="Area3D" parent="." unique_id=1760445140]
 collision_layer = 20
@@ -50,7 +54,6 @@ shape = SubResource("SphereShape3D_g4v7s")
 mesh = SubResource("ArrayMesh_g4v7s")
 
 [node name="marker" type="Sprite3D" parent="." unique_id=905457605]
-visible = false
 pixel_size = 0.03
 billboard = 1
 no_depth_test = true
@@ -60,13 +63,64 @@ texture = ExtResource("2_cxlvu")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=941838646]
 replication_config = SubResource("SceneReplicationConfig_cxlvu")
 
-[node name="Trail3D" type="Trail3D" parent="." unique_id=1084759284]
+[node name="ball_trail" type="Trail3D" parent="." unique_id=1084759284]
 custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
 lifetime = 2.0
 material_mode = 2
 material = SubResource("ShaderMaterial_4dx81")
 
-[node name="Trail3D" type="Trail3D" parent="Trail3D" unique_id=551632880]
+[node name="trail_trail" type="Trail3D" parent="ball_trail" unique_id=551632880]
 custom_aabb = AABB(-0.6, -0.6, -0.6, 1.2, 1.2, 1.2)
 width = 0.6
 color = Color(0, 0, 0, 1)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1204417470]
+transform = Transform3D(-1, 3.821371e-15, -8.742278e-08, 8.742278e-08, 4.371139e-08, -1, 0, -1, -4.371139e-08, 0, 0, 0)
+spring_length = 60.0
+
+[node name="shadow" type="Sprite3D" parent="SpringArm3D" unique_id=1142165092]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")
+
+[node name="ball_light" type="Node3D" parent="." unique_id=1960332489]
+visible = false
+
+[node name="SpringArm3D3" type="SpringArm3D" parent="ball_light" unique_id=1927103172]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+spring_length = 100.0
+
+[node name="shadow" type="Sprite3D" parent="ball_light/SpringArm3D3" unique_id=2029802796]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")
+
+[node name="SpringArm3D4" type="SpringArm3D" parent="ball_light" unique_id=215037238]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0)
+spring_length = 100.0
+
+[node name="shadow" type="Sprite3D" parent="ball_light/SpringArm3D4" unique_id=657105226]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")
+
+[node name="SpringArm3D5" type="SpringArm3D" parent="ball_light" unique_id=744730980]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, -1, 0, 1, 1.3113416e-07, 0, 0, 0)
+spring_length = 100.0
+
+[node name="shadow" type="Sprite3D" parent="ball_light/SpringArm3D5" unique_id=256464131]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")
+
+[node name="SpringArm3D6" type="SpringArm3D" parent="ball_light" unique_id=702385485]
+transform = Transform3D(-4.371139e-08, -1.3113416e-07, 1, 1, -5.732056e-15, 4.371139e-08, 0, 1, 1.3113416e-07, 0, 0, 0)
+spring_length = 100.0
+
+[node name="shadow" type="Sprite3D" parent="ball_light/SpringArm3D6" unique_id=697877990]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")
+
+[node name="SpringArm3D7" type="SpringArm3D" parent="ball_light" unique_id=733169432]
+transform = Transform3D(1.3113416e-07, 1.3113416e-07, -1, -1, 1.7196168e-14, -1.3113416e-07, 0, 1, 1.3113416e-07, 0, 0, 0)
+spring_length = 100.0
+
+[node name="shadow" type="Sprite3D" parent="ball_light/SpringArm3D7" unique_id=1847347757]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 0.4)
+texture = ExtResource("5_eew57")

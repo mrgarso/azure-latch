@@ -16,6 +16,10 @@ sky_material = SubResource("ProceduralSkyMaterial_33fxd")
 [sub_resource type="Environment" id="Environment_ld4en"]
 background_mode = 2
 sky = SubResource("Sky_ylqlw")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 1.3
+reflected_light_source = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(77.973526, 5.4561157, 123.015625)
@@ -62,11 +66,6 @@ script = ExtResource("1_gwesh")
 match_ball = NodePath("ball")
 spawn_camera = NodePath("spawn_camera")
 metadata/_custom_type_script = "uid://ccpf84d3amc5"
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1551533101]
-transform = Transform3D(-0.652936, -0.75709766, -0.021861734, 0.61083627, -0.5434243, 0.57582057, -0.44783258, 0.36261997, 0.81728387, 0, 0, 0)
-shadow_enabled = true
-directional_shadow_pancake_size = 100.1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=308993095]
 environment = SubResource("Environment_ld4en")

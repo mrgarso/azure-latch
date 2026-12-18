@@ -16,7 +16,10 @@ class_name Ball
 @export var grab_cooldown := 0.3
 @export var physics_steps := 6
 @export var resting_threshold := 7.0
-@export var trail_3d: Trail3D
+@export var ball_trail: Trail3D
+@export var trail_trail: Trail3D
+@export var omni_light_3d: Node3D
+@export var shadow: Sprite3D
 @export var current_owner : Player = null:
 	set(value):
 		current_owner = value
@@ -165,8 +168,8 @@ func _physics_process(delta: float) -> void:
 	if current_grab_cooldown <= 0.0: set_grab(current_owner == null)
 	if current_owner:
 		trajectory_mesh.global_position = global_position
-		trail_3d.lifetime = 0
-		trail_3d.get_child(0).lifetime = trail_3d.lifetime
+		ball_trail.lifetime = 0
+		trail_trail.lifetime = ball_trail.lifetime
 	else:
 		if global_position.y < -20:
 			global_position.y += 30
@@ -177,13 +180,17 @@ func _physics_process(delta: float) -> void:
 		velocity = result.velocity
 		curve_elapsed = result.curve_time
 		curvature = result.curvature
-		trail_3d.lifetime = (velocity.length() * 0.005)
-		trail_3d.get_child(0).lifetime = trail_3d.lifetime
+		ball_trail.lifetime = (velocity.length() * 0.005)
+		trail_trail.lifetime = ball_trail.lifetime
+		shadow.pixel_size = 0.01 * (position.y * .25)
 		if !resting:
 			is_on_ground = false
 		else:
 			is_on_ground = true
 		current_grab_cooldown -= delta
+
+func set_ball_light(col := Color(1,1,1,1)) -> void:
+	pass
 
 @warning_ignore("shadowed_variable")
 func predict_trajectory(start_vel:= Vector3(0,0,0), \
@@ -357,7 +364,8 @@ var curve_elapsed := 0.0
 var curve_ref_dir := Vector3.ZERO 
 
 func apply_impulse(direction := Vector3.ZERO,\
- curve := Vector3.ZERO, curve_time := 1.0, curve_force := 1.0):
+ curve := Vector3.ZERO, curve_time := 1.0, curve_force := 1.0,
+light_color := Color(1,1,1,1), trail_color := Color(0,0,0,1)) -> void:
 	set_grab(false)
 	current_grab_cooldown = grab_cooldown
 	curve_elapsed = 0.0
@@ -366,6 +374,7 @@ func apply_impulse(direction := Vector3.ZERO,\
 	curvature_force = curve_force
 	velocity += direction
 	curve_ref_dir = velocity.normalized()
+	trail_trail.color = trail_color
 	if velocity.length() > 50:
 		SB.play_audio("res://audio/ball_passing_by.wav", velocity.length(), self)
 

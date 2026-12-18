@@ -193,7 +193,8 @@ var last_pred_msec := 0
 func kick(target: Player = null, direction := Vector3(), force := 70.0, \
 unattach := true, speed := 1.0, show_traj := false, \
 curvature_dir := Vector3.ZERO,  time_for_curve := 0.0, curvature_force := 0.0, \
-y_aimable := false, y_min := 0.0, y_max := 0.0) -> void:
+y_aimable := false, y_min := 0.0, y_max := 0.0, light_color := Color(1,1,1,1), \
+trail_color := Color(0,0,0,1)) -> void:
 	var subject: Ball = target.ball
 	if subject == null:
 		print("no has pateao nada macho")
@@ -246,7 +247,7 @@ y_aimable := false, y_min := 0.0, y_max := 0.0) -> void:
 		field.emit_signal("ball_kicked", ball_traj)
 		subject.current_owner = null
 		subject.last_owner = target
-		subject.apply_impulse(final_direction, curvature_dir, time_for_curve, curvature_force)
+		subject.apply_impulse(final_direction, curvature_dir, time_for_curve, curvature_force, light_color, trail_color)
 		target.ball = null
 
 func fade_and_hide(mesh_inst: MeshInstance3D, duration := 0.5) -> void:

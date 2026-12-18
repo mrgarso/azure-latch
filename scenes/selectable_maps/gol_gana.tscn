@@ -48,12 +48,12 @@ shape = SubResource("ConcavePolygonShape3D_1p6rh")
 [node name="net" parent="." unique_id=1124086004 instance=ExtResource("2_1yold")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.642471)
 
-[node name="ball" parent="." unique_id=251572601 instance=ExtResource("3_abivb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.337399, -2.0972352)
-
 [node name="spawn_selector" parent="." unique_id=761680059 instance=ExtResource("4_1p6rh")]
 
 [node name="Camera3D" parent="spawn_selector/VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(761680059, 596148039) index="0" unique_id=1511952829]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.847564, 0)
+
+[node name="ball" parent="." unique_id=251572601 instance=ExtResource("3_abivb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9758196, 1.0869265, -2.1153097)
 
 [editable path="spawn_selector"]
